@@ -598,7 +598,7 @@ public interface ElkrommFacade extends AutoCloseable
      * @param partitions bitmask (see {@link Partition}) selecting which partitions to act on
      * @param armingMask bitmask of the same shape, with a bit set for each partition to arm
      * @throws ElkrommException if the command fails
-     * @since 0.3
+     * @since 0.3 (as {@code armDisarmSectors} before 0.5)
      */
     void armDisarmPartitions(byte partitions, byte armingMask) throws ElkrommException;
 
