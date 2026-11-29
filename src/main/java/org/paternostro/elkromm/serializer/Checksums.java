@@ -10,7 +10,7 @@ import org.paternostro.elkromm.ElkrommUtils;
  * <table>
  *  <tr><th>Offset</th><th>Meaning</th><th>Note</th><th>Constant</th></tr>
  *  <tr><td>0x00-0x03</td><td>Expansions checksum</td><td>Checksum of the {@link Expansions} payload</td><td>{@link #EXPANSIONS_CHECKSUM_OFFSET}</td></tr>
- *  <tr><td>0x04-0x07</td><td>Keyboards checksum</td><td>Checksum of the {@link Keyboards} payload</td><td>{@link #KEYBOARDS_CHECKSUM_OFFSET}</td></tr>
+ *  <tr><td>0x04-0x07</td><td>Keypads checksum</td><td>Checksum of the {@link Keypads} payload</td><td>{@link #KEYPADS_CHECKSUM_OFFSET}</td></tr>
  *  <tr><td>0x08-0x0b</td><td>Readers checksum</td><td>Checksum of the {@link Readers} payload</td><td>{@link #READERS_CHECKSUM_OFFSET}</td></tr>
  *  <tr><td>0x0c-0x0f</td><td>System checksum</td><td>Checksum of the {@link ParametersEnablings} payload</td><td>{@link #SYSTEM_CHECKSUM_OFFSET}</td></tr>
  *  <tr><td>0x10-0x13</td><td>Time programmer checksum</td><td>Checksum of the {@link TimeProgrammer} payload</td><td>{@link #TIME_PROGRAMMER_CHECKSUM_OFFSET}</td></tr>
@@ -27,7 +27,7 @@ import org.paternostro.elkromm.ElkrommUtils;
  * Copyright Ugo Paternostro 2017-2026. Licensed under the EUPL-1.2 or later.
  * 
  * @see Expansions
- * @see Keyboards
+ * @see Keypads
  * @see Readers
  * @see ParametersEnablings
  * @see TimeProgrammer
@@ -48,11 +48,11 @@ public class Checksums implements ElkrommSerializer<org.paternostro.elkromm.dto.
     /** Offset of the expansions checksum */
     public static final int EXPANSIONS_CHECKSUM_OFFSET           = 0x00;
 
-    /** Offset of the keyboards checksum */
-    public static final int KEYBOARDS_CHECKSUM_OFFSET            = EXPANSIONS_CHECKSUM_OFFSET + ElkrommUtils.CHECKSUM_SIZE;
+    /** Offset of the keypads checksum */
+    public static final int KEYPADS_CHECKSUM_OFFSET              = EXPANSIONS_CHECKSUM_OFFSET + ElkrommUtils.CHECKSUM_SIZE;
 
     /** Offset of the readers checksum */
-    public static final int READERS_CHECKSUM_OFFSET              = KEYBOARDS_CHECKSUM_OFFSET + ElkrommUtils.CHECKSUM_SIZE;
+    public static final int READERS_CHECKSUM_OFFSET              = KEYPADS_CHECKSUM_OFFSET + ElkrommUtils.CHECKSUM_SIZE;
 
     /** Offset of the system checksum */
     public static final int SYSTEM_CHECKSUM_OFFSET               = READERS_CHECKSUM_OFFSET + ElkrommUtils.CHECKSUM_SIZE;
@@ -89,7 +89,7 @@ public class Checksums implements ElkrommSerializer<org.paternostro.elkromm.dto.
         byte[]  data = new byte[PAYLOAD_SIZE];
 
         ElkrommUtils.setLong(data, EXPANSIONS_CHECKSUM_OFFSET, obj.getNodes());
-        ElkrommUtils.setLong(data, KEYBOARDS_CHECKSUM_OFFSET, obj.getKeypads());
+        ElkrommUtils.setLong(data, KEYPADS_CHECKSUM_OFFSET, obj.getKeypads());
         ElkrommUtils.setLong(data, READERS_CHECKSUM_OFFSET, obj.getReaders());
         ElkrommUtils.setLong(data, SYSTEM_CHECKSUM_OFFSET, obj.getSystem());
         ElkrommUtils.setLong(data, TIME_PROGRAMMER_CHECKSUM_OFFSET, obj.getTimeProgrammer());
@@ -115,7 +115,7 @@ public class Checksums implements ElkrommSerializer<org.paternostro.elkromm.dto.
 
         return new org.paternostro.elkromm.dto.Checksums(
             ElkrommUtils.getLong(data, EXPANSIONS_CHECKSUM_OFFSET),
-            ElkrommUtils.getLong(data, KEYBOARDS_CHECKSUM_OFFSET),
+            ElkrommUtils.getLong(data, KEYPADS_CHECKSUM_OFFSET),
             ElkrommUtils.getLong(data, READERS_CHECKSUM_OFFSET),
             ElkrommUtils.getLong(data, SYSTEM_CHECKSUM_OFFSET),
             ElkrommUtils.getLong(data, TIME_PROGRAMMER_CHECKSUM_OFFSET),

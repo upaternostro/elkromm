@@ -55,6 +55,16 @@ following the [Keep a Changelog](https://keepachangelog.com/) convention (Added 
 - **Breaking (emulator):** `partition.<N>.entry.time` and `partition.<N>.exit.time` now take the name of the
   enumeration constant without its prefix (`DISABLED`, `THIRTY_SECONDS`...) instead of a number of seconds, and
   default to `DISABLED`
+- **Breaking:** "keyboard" is now "keypad" everywhere, as in the rest of the code, in the protocol
+  documentation and in the panel: the classes `Keyboard` and `SingleKeyboard` (in `dto` and in `serializer`) and the
+  serializer `Keyboards` are now `Keypad`, `SingleKeypad` and `Keypads`; `ElkrommFacade.getKeyboards()`,
+  `setKeyboard()` and `setKeyboards()` are now `getKeypads()`, `setKeypad()` and `setKeypads()`. The serializer
+  getters of `ElkrommFactory` (`getKeypadsSerializer()` and the like) and its constants follow
+  (`KEYPADS_CLASS`, `KEYPADS_DEFAULT`...), and so do their values, e.g.
+  `org.paternostro.elkromm.ElkrommFactory.Keypads.class`: whoever sets them to override a serializer must update
+  them
+- **Breaking (emulator):** the property `org.paternostro.elkromm.emulator.keyboards` is now
+  `org.paternostro.elkromm.emulator.keypads` (and `Config.getKeyboards()` is `getKeypads()`)
 - **Breaking (emulator):** the properties file is now `elkromm-emulator.properties` (was `elkron.properties`) and
   the keys now start with `org.paternostro.elkromm.emulator.` (was `org.paternostro.elkron.`): an existing file
   must be renamed and updated

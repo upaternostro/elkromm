@@ -14,7 +14,7 @@ import org.paternostro.elkromm.dto.Expansion;
 import org.paternostro.elkromm.dto.Input;
 import org.paternostro.elkromm.dto.Input.Configuration;
 import org.paternostro.elkromm.dto.Key;
-import org.paternostro.elkromm.dto.Keyboard;
+import org.paternostro.elkromm.dto.Keypad;
 import org.paternostro.elkromm.dto.Output;
 import org.paternostro.elkromm.dto.PSTNGSM;
 import org.paternostro.elkromm.dto.ParametersEnablings;
@@ -41,7 +41,7 @@ public class Model {
     private User[]                      users;
     private Key[]                       keys;
     private Expansion[]                 expansions;
-    private Keyboard[]                  keyboards;
+    private Keypad[]                    keypads;
     private Reader[]                    readers;
     private ParametersEnablings         parametersEnablings;
     private TimeProgrammer              timeProgrammer;
@@ -65,11 +65,11 @@ public class Model {
         this.users              = new User[ElkrommFacade.MAX_CREDENTIALS];
         this.keys               = new Key[ElkrommFacade.MAX_CREDENTIALS];
         this.expansions         = new Expansion[config.getExpansions() + 1];
-        this.keyboards          = new Keyboard[config.getKeyboards()];
+        this.keypads            = new Keypad[config.getKeypads()];
         this.readers            = new Reader[config.getReaders()];
 
         // Init PeripheralUnits
-        for (int i = 0; i < config.getKeyboards(); i++) {
+        for (int i = 0; i < config.getKeypads(); i++) {
             this.peripheralUnits.addKeypad(i + 1);
         }
 
@@ -122,9 +122,9 @@ public class Model {
             }
         }
 
-        // Init Keyboards
-        for (int i = 1; i <= keyboards.length; i++) {
-            this.keyboards[i-1] = new Keyboard(i, config.getKeypadVersion(i), 
+        // Init Keypads
+        for (int i = 1; i <= keypads.length; i++) {
+            this.keypads[i-1] = new Keypad(i, config.getKeypadVersion(i), 
                                                 new Input(inputNum, config.getKeypadInputConfiguration(i, Config.InputOrdinal.FIRST), config.getKeypadInputSpecialization(i, Config.InputOrdinal.FIRST), config.getKeypadInputSensitivity(i, Config.InputOrdinal.FIRST), config.getKeypadInputFlags(i, Config.InputOrdinal.FIRST), config.getKeypadInputVideo(i, Config.InputOrdinal.FIRST), ElkrommUtils.unpackPartitions(config.getKeypadInputPartitions(i, Config.InputOrdinal.FIRST)), config.getKeypadInputName(i, Config.InputOrdinal.FIRST, inputNum++), config.getKeypadInputDelay(i, Config.InputOrdinal.FIRST)),
                                                 new Input(inputNum, config.getKeypadInputConfiguration(i, Config.InputOrdinal.SECOND), config.getKeypadInputSpecialization(i, Config.InputOrdinal.SECOND), config.getKeypadInputSensitivity(i, Config.InputOrdinal.SECOND), config.getKeypadInputFlags(i, Config.InputOrdinal.SECOND), config.getKeypadInputVideo(i, Config.InputOrdinal.SECOND), ElkrommUtils.unpackPartitions(config.getKeypadInputPartitions(i, Config.InputOrdinal.SECOND)), config.getKeypadInputName(i, Config.InputOrdinal.SECOND, inputNum++), config.getKeypadInputDelay(i, Config.InputOrdinal.SECOND)),
                                             config.getKeypadEnablings(i), ElkrommUtils.unpackPartitions(config.getKeypadPartitions(i)), config.getKeypadAudioFeatures(i), config.getKeypadName(i));
@@ -205,7 +205,7 @@ public class Model {
             }
         }
 
-        for (Keyboard pivot : this.keyboards) {
+        for (Keypad pivot : this.keypads) {
             inputs += pivot.getFirstInput().getConfiguration() == Configuration.IC_NOT_USED ? 0 : 1;
             inputs += pivot.getSecondInput().getConfiguration() == Configuration.IC_NOT_USED ? 0 : 1;
         }
@@ -260,18 +260,18 @@ public class Model {
         this.expansions = expansions;
     }
 
-    public Keyboard[] getKeyboards() {
-        return keyboards;
+    public Keypad[] getKeypads() {
+        return keypads;
     }
 
     /**
      * Replaces the keypads, as done by the {@code SET_KEYPADS} command.
      *
-     * @param keyboards the new keypads
+     * @param keypads the new keypads
      * @since 0.6
      */
-    public void setKeyboards(Keyboard[] keyboards) {
-        this.keyboards =  keyboards;
+    public void setKeypads(Keypad[] keypads) {
+        this.keypads =  keypads;
     }
 
     public Reader[] getReaders() {
@@ -344,11 +344,11 @@ public class Model {
             expansionsChecksum = ElkrommUtils.getBlockChecksum(data);
         }
 
-        int             keyboardsChecksum = 0;
+        int             keypadsChecksum = 0;
 
-        if (this.keyboards != null && this.keyboards.length > 0) {
-            data = factory.getKeyboardsSerializer().serialize(this.keyboards);
-            keyboardsChecksum = ElkrommUtils.getBlockChecksum(data);
+        if (this.keypads != null && this.keypads.length > 0) {
+            data = factory.getKeypadsSerializer().serialize(this.keypads);
+            keypadsChecksum = ElkrommUtils.getBlockChecksum(data);
         }
 
         data = factory.getAreasAndPartitionsSerializer().serialize(this.areasAndPartitions);
@@ -397,7 +397,7 @@ public class Model {
         
         int             c200bChecksum = ElkrommUtils.getBlockChecksum(data);
 
-        this.checksums = new Checksums(expansionsChecksum, keyboardsChecksum, readersChecksum, systemChecksum, timeProgrammerChecksum, areasAndPartitionsChecksum, phoneParametersChecksum, phoneNumbersChecksum, c200bChecksum, sMSChecksum, pSTNgSMChecksum, usersChecksum, keysChecksum);
+        this.checksums = new Checksums(expansionsChecksum, keypadsChecksum, readersChecksum, systemChecksum, timeProgrammerChecksum, areasAndPartitionsChecksum, phoneParametersChecksum, phoneNumbersChecksum, c200bChecksum, sMSChecksum, pSTNgSMChecksum, usersChecksum, keysChecksum);
     }
 
     public Checksums getChecksums() {

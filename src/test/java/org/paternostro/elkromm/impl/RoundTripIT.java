@@ -21,7 +21,7 @@ import org.paternostro.elkromm.dto.Checksums;
 import org.paternostro.elkromm.serializer.ElkrommSerializer;
 import org.paternostro.elkromm.serializer.Expansions;
 import org.paternostro.elkromm.serializer.Input;
-import org.paternostro.elkromm.serializer.Keyboard;
+import org.paternostro.elkromm.serializer.Keypad;
 import org.paternostro.elkromm.serializer.Reader;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -296,7 +296,7 @@ public class RoundTripIT {
     public void keypadsRoundTripIT() throws ElkrommException
     {
         if (config.areITEnabled() && checksums.getKeypads() != 0) {
-            roundTripIT(ElkronCommand.KEYPADS, factory.getKeyboardsSerializer(), index -> index % Keyboard.PAYLOAD_SIZE != 109 && index % Keyboard.PAYLOAD_SIZE != 110, (index, d, rtv) -> patchGhostBit(index, d, Keyboard.PAYLOAD_SIZE));
+            roundTripIT(ElkronCommand.KEYPADS, factory.getKeypadsSerializer(), index -> index % Keypad.PAYLOAD_SIZE != 109 && index % Keypad.PAYLOAD_SIZE != 110, (index, d, rtv) -> patchGhostBit(index, d, Keypad.PAYLOAD_SIZE));
         }
     }
 

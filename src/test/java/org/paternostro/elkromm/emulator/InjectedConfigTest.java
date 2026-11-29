@@ -29,13 +29,13 @@ public class InjectedConfigTest {
     private Model           model;
     private ElkrommFacade   facade;
 
-    private static Config config(int keyboards, int expansions, int partitions)
+    private static Config config(int keypads, int expansions, int partitions)
     {
         Properties  properties = new Properties();
 
         properties.setProperty(Config.K_PLANT_CODE, Integer.toString(PLANT_CODE));
         properties.setProperty(Config.K_TECHNICAL_CODE, Integer.toString(TECHNICAL_CODE));
-        properties.setProperty(Config.K_KEYBOARDS, Integer.toString(keyboards));
+        properties.setProperty(Config.K_KEYPADS, Integer.toString(keypads));
         properties.setProperty(Config.K_EXPANSIONS, Integer.toString(expansions));
         properties.setProperty(Config.K_PARTITIONS, Integer.toString(partitions));
 
@@ -78,7 +78,7 @@ public class InjectedConfigTest {
     public void modelFollowsItsConfig()
     {
         // assertSame(config, model.getConfig());
-        assertEquals(2, model.getKeyboards().length);
+        assertEquals(2, model.getKeypads().length);
         assertEquals(2, model.getExpansions().length);       // the main board plus one expansion
         assertEquals(3, model.getAreasAndPartitions().getPartitionNum());
     }

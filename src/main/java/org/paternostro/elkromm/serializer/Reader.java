@@ -22,7 +22,7 @@ import org.paternostro.elkromm.dto.Input;
  *  <tr><td>0x55</td><td>LED 4</td><td>Associated partition</td><td>{@link #LED_4_OFFSET}</td></tr>
  *  <tr><td>0x56</td><td>Enablings bitmask</td><td>{@link org.paternostro.elkromm.dto.Reader.Enablings}: only {@code MASKING} (0x01) known</td><td>{@link #ENABLINGS_OFFSET}</td></tr>
  *  <tr><td>0x57-0x6e</td><td>Name</td><td>24 bytes</td><td>{@link #NAME_OFFSET}</td></tr>
- *  <tr><td>0x6f-0x70</td><td>?</td><td>Not mapped by any DTO field. Zeroed on write by {@link Readers} in analogy with {@link Expansions}/{@link Keyboards}, <b>unverified on real hardware</b> (the author owns no physical readers) — for this reason the block checksum remains a warning, not an exception, on this structure</td><td>{@link #PSEUDO_CHECKSUM_OFFSET}</td></tr>
+ *  <tr><td>0x6f-0x70</td><td>?</td><td>Not mapped by any DTO field. Zeroed on write by {@link Readers} in analogy with {@link Expansions}/{@link Keypads}, <b>unverified on real hardware</b> (the author owns no physical readers) — for this reason the block checksum remains a warning, not an exception, on this structure</td><td>{@link #PSEUDO_CHECKSUM_OFFSET}</td></tr>
  * </table>
  * <p>
  * Copyright Ugo Paternostro 2017-2026. Licensed under the EUPL-1.2 or later.

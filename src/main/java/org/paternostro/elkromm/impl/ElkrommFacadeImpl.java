@@ -24,7 +24,7 @@ import org.paternostro.elkromm.dto.DayClassCommands;
 import org.paternostro.elkromm.dto.EnableDisableUser;
 import org.paternostro.elkromm.dto.ExcludeIncludeInput;
 import org.paternostro.elkromm.dto.Expansion;
-import org.paternostro.elkromm.dto.Keyboard;
+import org.paternostro.elkromm.dto.Keypad;
 import org.paternostro.elkromm.dto.Login;
 import org.paternostro.elkromm.dto.PSTNGSM;
 import org.paternostro.elkromm.dto.ParametersEnablings;
@@ -35,7 +35,7 @@ import org.paternostro.elkromm.dto.PhoneParameters;
 import org.paternostro.elkromm.dto.Reader;
 import org.paternostro.elkromm.dto.SMSs;
 import org.paternostro.elkromm.dto.SingleCredential;
-import org.paternostro.elkromm.dto.SingleKeyboard;
+import org.paternostro.elkromm.dto.SingleKeypad;
 import org.paternostro.elkromm.dto.SingleSMS;
 import org.paternostro.elkromm.dto.SystemStatus;
 import org.paternostro.elkromm.dto.TimeProgrammer;
@@ -462,11 +462,11 @@ public class ElkrommFacadeImpl implements ElkrommFacade
     }
 
     @Override
-    public Keyboard[] getKeyboards() throws ElkrommException
+    public Keypad[] getKeypads() throws ElkrommException
     {
         byte[]      data = getData(ElkronCommand.KEYPADS);
 
-        return ElkrommFactory.getFactory().getKeyboardsSerializer().deserialize(data);
+        return ElkrommFactory.getFactory().getKeypadsSerializer().deserialize(data);
     }
 
     @Override
@@ -593,9 +593,9 @@ public class ElkrommFacadeImpl implements ElkrommFacade
     }
 
     @Override
-    public void setKeyboard(SingleKeyboard keyboard) throws ElkrommException
+    public void setKeypad(SingleKeypad keypad) throws ElkrommException
     {
-        sendCommand(ElkronCommand.KEYPAD_PROGRAMMING, ElkrommFactory.getFactory().getSingleKeyboardSerializer().serialize(keyboard));
+        sendCommand(ElkronCommand.KEYPAD_PROGRAMMING, ElkrommFactory.getFactory().getSingleKeypadSerializer().serialize(keypad));
     }
 
     @Override
@@ -642,8 +642,8 @@ public class ElkrommFacadeImpl implements ElkrommFacade
     }
 
     @Override
-    public void setKeyboards(Keyboard[] keyboards) throws ElkrommException
+    public void setKeypads(Keypad[] keypads) throws ElkrommException
     {
-        sendCommand(ElkronCommand.SET_KEYPADS, ElkrommFactory.getFactory().getKeyboardsSerializer().serialize(keyboards));
+        sendCommand(ElkronCommand.SET_KEYPADS, ElkrommFactory.getFactory().getKeypadsSerializer().serialize(keypads));
     }
 }

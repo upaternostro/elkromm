@@ -6,12 +6,12 @@ import org.paternostro.elkromm.ElkrommUtils;
 import org.paternostro.elkromm.dto.Input;
 
 /**
- * {@link org.paternostro.elkromm.dto.Keyboard} serializer, DTO &harr; byte array.
+ * {@link org.paternostro.elkromm.dto.Keypad} serializer, DTO &harr; byte array.
  * <p>
  * Payload structure:
  * <p>
  * <table>
- *  <tr><th>Offset (relative to the keyboard)</th><th>Meaning</th><th>Note</th><th>Constant</th></tr>
+ *  <tr><th>Offset (relative to the keypad)</th><th>Meaning</th><th>Note</th><th>Constant</th></tr>
  *  <tr><td>0x00</td><td>Address</td><td>Keypad address (base 1)</td><td>{@link #ADDRESS_OFFSET}</td></tr>
  *  <tr><td>0x01</td><td>?</td><td></td><td></td></tr>
  *  <tr><td>0x02-0x05</td><td>Version</td><td>ASCII</td><td>{@link #VERSION_OFFSET}</td></tr>
@@ -28,10 +28,10 @@ import org.paternostro.elkromm.dto.Input;
  * Copyright Ugo Paternostro 2017-2026. Licensed under the EUPL-1.2 or later.
  * 
  * @see Input
- * @usedby {@link Keyboards}
- * @usedby {@link SingleKeyboard}
+ * @usedby {@link Keypads}
+ * @usedby {@link SingleKeypad}
  */
-public class Keyboard implements ElkrommSerializer<org.paternostro.elkromm.dto.Keyboard>
+public class Keypad implements ElkrommSerializer<org.paternostro.elkromm.dto.Keypad>
 {
     /** Payload size */
     public static final int PAYLOAD_SIZE = 111;
@@ -70,7 +70,7 @@ public class Keyboard implements ElkrommSerializer<org.paternostro.elkromm.dto.K
     public static final int ONBOARD_INPUTS               = 2;
 
     @Override
-    public byte[] serialize(org.paternostro.elkromm.dto.Keyboard obj)
+    public byte[] serialize(org.paternostro.elkromm.dto.Keypad obj)
     {
         if (obj == null) throw new IllegalArgumentException("Missing mandatory obj");
 
@@ -90,7 +90,7 @@ public class Keyboard implements ElkrommSerializer<org.paternostro.elkromm.dto.K
     }
 
     @Override
-    public org.paternostro.elkromm.dto.Keyboard deserialize(byte[] data)
+    public org.paternostro.elkromm.dto.Keypad deserialize(byte[] data)
     {
         if (data == null) throw new IllegalArgumentException("Missing mandatory data");
         if (data.length == 0) throw new IllegalArgumentException("Empty mandatory data");
@@ -107,6 +107,6 @@ public class Keyboard implements ElkrommSerializer<org.paternostro.elkromm.dto.K
         System.arraycopy(data, SECOND_INPUT_OFFSET, iData, 0, org.paternostro.elkromm.serializer.Input.PAYLOAD_SIZE);
         input2 = iSerializer.deserialize(iData);
 
-        return new org.paternostro.elkromm.dto.Keyboard(data[ADDRESS_OFFSET], ElkrommUtils.getText(data, VERSION_OFFSET, ElkrommFacade.VERSION_LENGTH), input1, input2, data[ENABLINGS_OFFSET], ElkrommUtils.unpackPartitions(data[ASSOCIATED_PARTITIONS_OFFSET]), data[AUDIO_FEATURES_OFFSET], ElkrommUtils.getText(data, NAME_OFFSET, ElkrommFacade.NAME_LENGTH));
+        return new org.paternostro.elkromm.dto.Keypad(data[ADDRESS_OFFSET], ElkrommUtils.getText(data, VERSION_OFFSET, ElkrommFacade.VERSION_LENGTH), input1, input2, data[ENABLINGS_OFFSET], ElkrommUtils.unpackPartitions(data[ASSOCIATED_PARTITIONS_OFFSET]), data[AUDIO_FEATURES_OFFSET], ElkrommUtils.getText(data, NAME_OFFSET, ElkrommFacade.NAME_LENGTH));
     }
 }

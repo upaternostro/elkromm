@@ -11,7 +11,7 @@ import org.paternostro.elkromm.dto.Checksums;
 import org.paternostro.elkromm.dto.Credential;
 import org.paternostro.elkromm.dto.DayClassCommands;
 import org.paternostro.elkromm.dto.Expansion;
-import org.paternostro.elkromm.dto.Keyboard;
+import org.paternostro.elkromm.dto.Keypad;
 import org.paternostro.elkromm.dto.PSTNGSM;
 import org.paternostro.elkromm.dto.ParametersEnablings;
 import org.paternostro.elkromm.dto.PeripheralUnits;
@@ -20,7 +20,7 @@ import org.paternostro.elkromm.dto.PhoneParameters;
 import org.paternostro.elkromm.dto.Reader;
 import org.paternostro.elkromm.dto.SMSs;
 import org.paternostro.elkromm.dto.SingleCredential;
-import org.paternostro.elkromm.dto.SingleKeyboard;
+import org.paternostro.elkromm.dto.SingleKeypad;
 import org.paternostro.elkromm.dto.SingleSMS;
 import org.paternostro.elkromm.dto.SystemStatus;
 import org.paternostro.elkromm.dto.TimeProgrammer;
@@ -516,9 +516,9 @@ public interface ElkrommFacade extends AutoCloseable
      *
      * @return the configured keypads
      * @throws ElkrommException if the read fails
-     * @since 0.3
+     * @since 0.3 (as {@code getKeyboards} before 0.6)
      */
-    Keyboard[] getKeyboards() throws ElkrommException;
+    Keypad[] getKeypads() throws ElkrommException;
 
     /**
      * Reads general system parameters and enablings.
@@ -696,11 +696,11 @@ public interface ElkrommFacade extends AutoCloseable
     /**
      * Writes the configuration of a single keypad, identified by its index.
      *
-     * @param keyboard the keypad configuration (with its index) to write
+     * @param keypad the keypad configuration (with its index) to write
      * @throws ElkrommException if the write fails
-     * @since 0.3
+     * @since 0.3 (as {@code setKeyboard} before 0.6)
      */
-    void setKeyboard(SingleKeyboard keyboard) throws ElkrommException;
+    void setKeypad(SingleKeypad keypad) throws ElkrommException;
 
     /**
      * Writes the configuration of a single proximity key reader.
@@ -783,12 +783,12 @@ public interface ElkrommFacade extends AutoCloseable
      * Writes the configuration of all the keypads in a single block
      * ({@link ElkronCommand#SET_KEYPADS}).
      * <p>
-     * Unlike {@link #setKeyboard(SingleKeyboard)}, which writes one keypad, this replaces the
+     * Unlike {@link #setKeypad(SingleKeypad)}, which writes one keypad, this replaces the
      * whole set.
      *
-     * @param keyboards the configuration of all the keypads
+     * @param keypads the configuration of all the keypads
      * @throws ElkrommException if the write fails
      * @since 0.6
      */
-    void setKeyboards(Keyboard[] keyboards) throws ElkrommException;
+    void setKeypads(Keypad[] keypads) throws ElkrommException;
 }

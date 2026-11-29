@@ -18,7 +18,7 @@ import org.paternostro.elkromm.dto.DayClassCommands;
 import org.paternostro.elkromm.dto.DayClassCommands.DayClass;
 import org.paternostro.elkromm.dto.Input;
 import org.paternostro.elkromm.dto.Key;
-import org.paternostro.elkromm.dto.Keyboard;
+import org.paternostro.elkromm.dto.Keypad;
 import org.paternostro.elkromm.dto.Output;
 import org.paternostro.elkromm.dto.PSTNGSM;
 import org.paternostro.elkromm.dto.ParametersEnablings;
@@ -143,9 +143,9 @@ public class Config {
     public static final String D_TECHNICAL_CODE = "000000";
 
     /** Property key: number of keypads connected to the emulated panel. */
-    public static final String K_KEYBOARDS      = "org.paternostro.elkromm.emulator.keyboards";
-    /** Default value of {@link #K_KEYBOARDS}. */
-    public static final String D_KEYBOARDS      = "0";
+    public static final String K_KEYPADS        = "org.paternostro.elkromm.emulator.keypads";
+    /** Default value of {@link #K_KEYPADS}. */
+    public static final String D_KEYPADS        = "0";
     /** Property key: number of readers connected to the emulated panel. */
     public static final String K_READERS        = "org.paternostro.elkromm.emulator.readers";
     /** Default value of {@link #K_READERS}. */
@@ -326,18 +326,18 @@ public class Config {
     public static final String K_KEYPAD_VERSION = "org.paternostro.elkromm.emulator.keypad.%d.version";
     /** Default value of {@link #K_KEYPAD_VERSION}. */
     public static final String D_KEYPAD_VERSION = "0200";
-    /** Property key: enablings of a keypad, see {@link Keyboard.Enablings}. This is a {@link String#format} pattern, filled with the keypad number (1-based). */
+    /** Property key: enablings of a keypad, see {@link Keypad.Enablings}. This is a {@link String#format} pattern, filled with the keypad number (1-based). */
     public static final String K_KEYPAD_ENABLINGS  = "org.paternostro.elkromm.emulator.keypad.%d.enablings";
     /** Default value of {@link #K_KEYPAD_ENABLINGS}. */
-    public static final String D_KEYPAD_ENABLINGS  = Byte.toString((byte)(Keyboard.Enablings.KE_ENTRY.getValue() | Keyboard.Enablings.KE_EXIT.getValue()));
+    public static final String D_KEYPAD_ENABLINGS  = Byte.toString((byte)(Keypad.Enablings.KE_ENTRY.getValue() | Keypad.Enablings.KE_EXIT.getValue()));
     /** Property key: partitions of a keypad. This is a {@link String#format} pattern, filled with the keypad number (1-based). */
     public static final String K_KEYPAD_PARTITIONS = "org.paternostro.elkromm.emulator.keypad.%d.partitions";
     /** Default value of {@link #K_KEYPAD_PARTITIONS}. */
     public static final String D_KEYPAD_PARTITIONS = "1";
-    /** Property key: audio features of a keypad, see {@link Keyboard.AudioFeatures}. This is a {@link String#format} pattern, filled with the keypad number (1-based). */
+    /** Property key: audio features of a keypad, see {@link Keypad.AudioFeatures}. This is a {@link String#format} pattern, filled with the keypad number (1-based). */
     public static final String K_KEYPAD_AUDIO_FEATURES = "org.paternostro.elkromm.emulator.keypad.%d.audioFeatures";
     /** Default value of {@link #K_KEYPAD_AUDIO_FEATURES}. */
-    public static final String D_KEYPAD_AUDIO_FEATURES = Byte.toString(Keyboard.AudioFeatures.KA_NONE.getValue());
+    public static final String D_KEYPAD_AUDIO_FEATURES = Byte.toString(Keypad.AudioFeatures.KA_NONE.getValue());
 
     /** Which of the two inputs hosted by a keypad or a reader. */
     public enum InputOrdinal {
@@ -696,8 +696,8 @@ public class Config {
         return getIntProperty(K_TECHNICAL_CODE, D_TECHNICAL_CODE, "technical code");
     }
 
-    public int getKeyboards() {
-        return getIntProperty(K_KEYBOARDS, D_KEYBOARDS, "keyboards");
+    public int getKeypads() {
+        return getIntProperty(K_KEYPADS, D_KEYPADS, "keypads");
     }
 
     public int getReaders() {
@@ -971,7 +971,7 @@ public class Config {
     public byte getKeypadEnablings(int keypad) {
         if (keypad < 1 || keypad > ElkrommFacade.MAX_KEYPADS) {
             logger.warn("Invalid keypad number: " + keypad + ", must be between 1 and " + ElkrommFacade.MAX_KEYPADS);
-            return (byte)(Keyboard.Enablings.KE_ENTRY.getValue() | Keyboard.Enablings.KE_EXIT.getValue());
+            return (byte)(Keypad.Enablings.KE_ENTRY.getValue() | Keypad.Enablings.KE_EXIT.getValue());
         }
         
         return (byte)getIntProperty(String.format(K_KEYPAD_ENABLINGS, keypad), D_KEYPAD_ENABLINGS, "keypad " + keypad + " enablings");
@@ -1001,7 +1001,7 @@ public class Config {
     public byte getKeypadAudioFeatures(int keypad) {
         if (keypad < 1 || keypad > ElkrommFacade.MAX_KEYPADS) {
             logger.warn("Invalid keypad number: " + keypad + ", must be between 1 and " + ElkrommFacade.MAX_KEYPADS);
-            return Keyboard.AudioFeatures.KA_NONE.getValue();
+            return Keypad.AudioFeatures.KA_NONE.getValue();
         }
         
         return (byte)getIntProperty(String.format(K_KEYPAD_AUDIO_FEATURES, keypad), D_KEYPAD_AUDIO_FEATURES, "keypad " + keypad + " audio features");

@@ -3,7 +3,7 @@ package org.paternostro.elkromm;
 import org.paternostro.elkromm.dto.Command;
 import org.paternostro.elkromm.dto.Expansion;
 import org.paternostro.elkromm.dto.Input;
-import org.paternostro.elkromm.dto.Keyboard;
+import org.paternostro.elkromm.dto.Keypad;
 import org.paternostro.elkromm.dto.Output;
 import org.paternostro.elkromm.dto.Reader;
 import org.paternostro.elkromm.dto.TimeProgrammer;
@@ -132,7 +132,7 @@ public class ElkrommTestUtils {
         }
     }
 
-    public static void assertEquals(Keyboard expected, Keyboard actual)
+    public static void assertEquals(Keypad expected, Keypad actual)
     {
         org.junit.Assert.assertNotNull(expected);
         org.junit.Assert.assertNotNull(actual);
@@ -146,7 +146,7 @@ public class ElkrommTestUtils {
         org.junit.Assert.assertEquals(expected.getName(),                       actual.getName());
     }
 
-    public static void assertEquals(Keyboard[] expected, Keyboard[] actual)
+    public static void assertEquals(Keypad[] expected, Keypad[] actual)
     {
         org.junit.Assert.assertNotNull(expected);
         org.junit.Assert.assertNotNull(actual);

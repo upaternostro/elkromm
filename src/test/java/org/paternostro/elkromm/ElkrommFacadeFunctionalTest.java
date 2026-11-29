@@ -25,7 +25,7 @@ import org.paternostro.elkromm.dto.DayClassCommands;
 import org.paternostro.elkromm.dto.Expansion;
 import org.paternostro.elkromm.dto.Input;
 import org.paternostro.elkromm.dto.Key;
-import org.paternostro.elkromm.dto.Keyboard;
+import org.paternostro.elkromm.dto.Keypad;
 import org.paternostro.elkromm.dto.Output;
 import org.paternostro.elkromm.dto.PSTNGSM;
 import org.paternostro.elkromm.dto.PSTNGSM.Enabling;
@@ -40,7 +40,7 @@ import org.paternostro.elkromm.dto.SMS;
 import org.paternostro.elkromm.dto.SMSs;
 import org.paternostro.elkromm.dto.SMSs.SMSIndex;
 import org.paternostro.elkromm.dto.SingleCredential;
-import org.paternostro.elkromm.dto.SingleKeyboard;
+import org.paternostro.elkromm.dto.SingleKeypad;
 import org.paternostro.elkromm.dto.SingleSMS;
 import org.paternostro.elkromm.dto.SystemStatus;
 import org.paternostro.elkromm.dto.TimeProgrammer;
@@ -238,7 +238,7 @@ public class ElkrommFacadeFunctionalTest {
         Config config = Config.getInstance();
 
         assertEquals(config.getExpansions(), pu.getExpansionNum());
-        assertEquals(config.getKeyboards(),  pu.getKeypadNum());
+        assertEquals(config.getKeypads(),    pu.getKeypadNum());
         assertEquals(config.getReaders(),    pu.getReaderNum());
     }
 
@@ -263,10 +263,10 @@ public class ElkrommFacadeFunctionalTest {
         assertTrue(checksums.getEvents() == ElkrommUtils.getBlockChecksum(data));
 
         if (checksums.getKeypads() != 0) {
-            Keyboard[]                  keyboards = facade.getKeyboards();
+            Keypad[]                    keypads = facade.getKeypads();
             
-            assertNotNull(keyboards);
-            data = ElkrommFactory.getFactory().getKeyboardsSerializer().serialize(keyboards);
+            assertNotNull(keypads);
+            data = ElkrommFactory.getFactory().getKeypadsSerializer().serialize(keypads);
             assertTrue(checksums.getKeypads() == ElkrommUtils.getBlockChecksum(data));
         }
 
@@ -468,48 +468,48 @@ public class ElkrommFacadeFunctionalTest {
     }
 
     @Test
-    public void testKeyboards() throws ElkrommException {
+    public void testKeypads() throws ElkrommException {
         Assume.assumeTrue("No keypads configured", pu.getKeypadNum() >= 1);
 
-        Keyboard[]  keyboards = facade.getKeyboards();
+        Keypad[]  keypads = facade.getKeypads();
 
-        assertNotNull(keyboards);
-        assertTrue(keyboards.length > 0);
-        assertNotNull(keyboards[0].getName());
+        assertNotNull(keypads);
+        assertTrue(keypads.length > 0);
+        assertNotNull(keypads[0].getName());
     }
 
     @Test
-    public void testSetKeyboards() throws ElkrommException {
+    public void testSetKeypads() throws ElkrommException {
         Assume.assumeTrue("No keypads configured", pu.getKeypadNum() >= 1);
 
-        Keyboard[]  oldKeyboards = facade.getKeyboards();
+        Keypad[]    oldKeypads = facade.getKeypads();
 
-        assertNotNull(oldKeyboards);
-        assertTrue(oldKeyboards.length == pu.getKeypadNum());
+        assertNotNull(oldKeypads);
+        assertTrue(oldKeypads.length == pu.getKeypadNum());
 
-        Keyboard[]  keyboards = new Keyboard[pu.getKeypadNum()];
+        Keypad[]    keypads = new Keypad[pu.getKeypadNum()];
         boolean[]   associatedPartitions = ElkrommUtils.unpackPartitions((byte)0x01);
         int         inputNum = 0;
 
-        for (int i = 1; i <= keyboards.length; i++) {
-            keyboards[i - 1] = new Keyboard(i,
-                                            String.format("01%02d", i),
-                                            new Input(inputNum++, Input.Configuration.IC_NORMALLY_CLOSED_DOUBLE_BALANCED, Input.Specialization.IS_WAY, Input.Sensitivity.IS_MEDIUM, Input.Flags.IF_EXCLUSION_ENABLED.getValue(), Input.Video.IV_CAMERA_3, associatedPartitions, "Input " + inputNum, Input.Delay.ID_30_SECS),
-                                            new Input(inputNum++, Input.Configuration.IC_NORMALLY_CLOSED_BALANCED, Input.Specialization.IS_DELAYED, Input.Sensitivity.IS_HIGH, Input.Flags.IF_OR_PARTITIONS.getValue(), Input.Video.IV_CAMERA_2, associatedPartitions, "Input " + inputNum, Input.Delay.ID_20_SECS),
-                                            Keyboard.Enablings.values()[i % Keyboard.Enablings.values().length].getValue(),
-                                            associatedPartitions,
-                                            Keyboard.AudioFeatures.values()[i % Keyboard.AudioFeatures.values().length].getValue(),
-                                            "Keypad " + i);
+        for (int i = 1; i <= keypads.length; i++) {
+            keypads[i - 1] = new Keypad(i,
+                                        String.format("01%02d", i),
+                                        new Input(inputNum++, Input.Configuration.IC_NORMALLY_CLOSED_DOUBLE_BALANCED, Input.Specialization.IS_WAY, Input.Sensitivity.IS_MEDIUM, Input.Flags.IF_EXCLUSION_ENABLED.getValue(), Input.Video.IV_CAMERA_3, associatedPartitions, "Input " + inputNum, Input.Delay.ID_30_SECS),
+                                        new Input(inputNum++, Input.Configuration.IC_NORMALLY_CLOSED_BALANCED, Input.Specialization.IS_DELAYED, Input.Sensitivity.IS_HIGH, Input.Flags.IF_OR_PARTITIONS.getValue(), Input.Video.IV_CAMERA_2, associatedPartitions, "Input " + inputNum, Input.Delay.ID_20_SECS),
+                                        Keypad.Enablings.values()[i % Keypad.Enablings.values().length].getValue(),
+                                        associatedPartitions,
+                                        Keypad.AudioFeatures.values()[i % Keypad.AudioFeatures.values().length].getValue(),
+                                        "Keypad " + i);
         }
 
-        facade.setKeyboards(keyboards);
+        facade.setKeypads(keypads);
 
-        Keyboard[]  newKeyboards = facade.getKeyboards();
+        Keypad[]    newKeypads = facade.getKeypads();
 
-        ElkrommTestUtils.assertEquals(keyboards, newKeyboards);
-        facade.setKeyboards(oldKeyboards);
-        keyboards = facade.getKeyboards();
-        ElkrommTestUtils.assertEquals(oldKeyboards, keyboards);
+        ElkrommTestUtils.assertEquals(keypads, newKeypads);
+        facade.setKeypads(oldKeypads);
+        keypads = facade.getKeypads();
+        ElkrommTestUtils.assertEquals(oldKeypads, keypads);
     }
 
     @Test
@@ -925,38 +925,38 @@ public class ElkrommFacadeFunctionalTest {
     }
 
     @Test
-    public void testSetKeyboard() throws ElkrommException {
+    public void testSetKeypad() throws ElkrommException {
         Assume.assumeTrue("No keypads configured", pu.getKeypadNum() >= 1);
 
-        Keyboard[]      keyboards = facade.getKeyboards();
+        Keypad[]        keypads = facade.getKeypads();
 
-        assertNotNull(keyboards);
-        assertTrue(keyboards.length > 0);
+        assertNotNull(keypads);
+        assertTrue(keypads.length > 0);
 
-        Keyboard        oldKeyboard = keyboards[0];
+        Keypad          oldKeypad = keypads[0];
         boolean[]       associatedPartitions = ElkrommUtils.unpackPartitions((byte)0x01);
-        SingleKeyboard  singleKeyboard = new SingleKeyboard((byte)1, new Keyboard(1, "2.71", 
-                                        new Input(1, Input.Configuration.IC_NORMALLY_CLOSED_DOUBLE_BALANCED, Input.Specialization.IS_WAY, Input.Sensitivity.IS_HIGH, Input.Flags.IF_EXCLUSION_ENABLED.getValue(), Input.Video.IV_CAMERA_3, associatedPartitions, "input 1", Input.Delay.ID_30_SECS),
-                                        new Input(2, Input.Configuration.IC_NORMALLY_CLOSED_BALANCED, Input.Specialization.IS_DELAYED, Input.Sensitivity.IS_LOW, Input.Flags.IF_OR_PARTITIONS.getValue(), Input.Video.IV_CAMERA_2, associatedPartitions, "input 2", Input.Delay.ID_20_SECS),
-                                    Keyboard.Enablings.KE_ENTRY.getValue(), associatedPartitions, Keyboard.AudioFeatures.KA_NONE.getValue(), "Keyboard 1"));
+        SingleKeypad    singleKeypad = new SingleKeypad((byte)1, new Keypad(1, "2.71", 
+                                                        new Input(1, Input.Configuration.IC_NORMALLY_CLOSED_DOUBLE_BALANCED, Input.Specialization.IS_WAY, Input.Sensitivity.IS_HIGH, Input.Flags.IF_EXCLUSION_ENABLED.getValue(), Input.Video.IV_CAMERA_3, associatedPartitions, "input 1", Input.Delay.ID_30_SECS),
+                                                        new Input(2, Input.Configuration.IC_NORMALLY_CLOSED_BALANCED, Input.Specialization.IS_DELAYED, Input.Sensitivity.IS_LOW, Input.Flags.IF_OR_PARTITIONS.getValue(), Input.Video.IV_CAMERA_2, associatedPartitions, "input 2", Input.Delay.ID_20_SECS),
+                                                        Keypad.Enablings.KE_ENTRY.getValue(), associatedPartitions, Keypad.AudioFeatures.KA_NONE.getValue(), "Keypad 1"));
 
-        facade.setKeyboard(singleKeyboard);
-        keyboards = facade.getKeyboards();
-        assertNotNull(keyboards);
-        assertTrue(keyboards.length > 0);
-        assertEquals(1, keyboards[0].getAddress());
-        assertEquals("2.71", keyboards[0].getVersion());
-        ElkrommTestUtils.assertEquals(singleKeyboard.getKeyboard().getFirstInput(), keyboards[0].getFirstInput());
-        ElkrommTestUtils.assertEquals(singleKeyboard.getKeyboard().getSecondInput(), keyboards[0].getSecondInput());
-        assertEquals(Keyboard.Enablings.KE_ENTRY.getValue(), keyboards[0].getEnablings());
-        assertEquals(0x01, ElkrommUtils.packPartitions(keyboards[0].getAssociatedPartitions()));
-        assertEquals(Keyboard.AudioFeatures.KA_NONE.getValue(), keyboards[0].getAudioFeatures());
-        assertEquals("Keyboard 1", keyboards[0].getName());
-        singleKeyboard.setKeyboard(oldKeyboard);
-        facade.setKeyboard(singleKeyboard);
-        keyboards = facade.getKeyboards();
-        assertNotNull(keyboards);
-        assertTrue(keyboards.length > 0);
+        facade.setKeypad(singleKeypad);
+        keypads = facade.getKeypads();
+        assertNotNull(keypads);
+        assertTrue(keypads.length > 0);
+        assertEquals(1, keypads[0].getAddress());
+        assertEquals("2.71", keypads[0].getVersion());
+        ElkrommTestUtils.assertEquals(singleKeypad.getKeypad().getFirstInput(), keypads[0].getFirstInput());
+        ElkrommTestUtils.assertEquals(singleKeypad.getKeypad().getSecondInput(), keypads[0].getSecondInput());
+        assertEquals(Keypad.Enablings.KE_ENTRY.getValue(), keypads[0].getEnablings());
+        assertEquals(0x01, ElkrommUtils.packPartitions(keypads[0].getAssociatedPartitions()));
+        assertEquals(Keypad.AudioFeatures.KA_NONE.getValue(), keypads[0].getAudioFeatures());
+        assertEquals("Keypad 1", keypads[0].getName());
+        singleKeypad.setKeypad(oldKeypad);
+        facade.setKeypad(singleKeypad);
+        keypads = facade.getKeypads();
+        assertNotNull(keypads);
+        assertTrue(keypads.length > 0);
     }
 
     @Test

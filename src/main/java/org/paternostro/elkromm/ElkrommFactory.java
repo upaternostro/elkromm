@@ -18,8 +18,8 @@ import org.paternostro.elkromm.serializer.ExcludeIncludeInput;
 import org.paternostro.elkromm.serializer.Expansions;
 import org.paternostro.elkromm.serializer.Input;
 import org.paternostro.elkromm.serializer.Key;
-import org.paternostro.elkromm.serializer.Keyboard;
-import org.paternostro.elkromm.serializer.Keyboards;
+import org.paternostro.elkromm.serializer.Keypad;
+import org.paternostro.elkromm.serializer.Keypads;
 import org.paternostro.elkromm.serializer.Keys;
 import org.paternostro.elkromm.serializer.Login;
 import org.paternostro.elkromm.serializer.Output;
@@ -35,7 +35,7 @@ import org.paternostro.elkromm.serializer.Readers;
 import org.paternostro.elkromm.serializer.SMS;
 import org.paternostro.elkromm.serializer.SMSs;
 import org.paternostro.elkromm.serializer.SingleKey;
-import org.paternostro.elkromm.serializer.SingleKeyboard;
+import org.paternostro.elkromm.serializer.SingleKeypad;
 import org.paternostro.elkromm.serializer.SingleSMS;
 import org.paternostro.elkromm.serializer.SingleUser;
 import org.paternostro.elkromm.serializer.SystemStatus;
@@ -167,8 +167,8 @@ public class ElkrommFactory {
     public static final String OUTPUT_CLASS                         = "org.paternostro.elkromm.ElkrommFactory.Output.class";
     public static final String OUTPUT_DEFAULT                       = "org.paternostro.elkromm.serializer.Output";
 
-    public static final String KEYBOARDS_CLASS                      = "org.paternostro.elkromm.ElkrommFactory.Keyboards.class";
-    public static final String KEYBOARDS_DEFAULT                    = "org.paternostro.elkromm.serializer.Keyboards";
+    public static final String KEYPADS_CLASS                        = "org.paternostro.elkromm.ElkrommFactory.Keypads.class";
+    public static final String KEYPADS_DEFAULT                      = "org.paternostro.elkromm.serializer.Keypads";
 
     public static final String READER_CLASS                         = "org.paternostro.elkromm.ElkrommFactory.Reader.class";
     public static final String READER_DEFAULT                       = "org.paternostro.elkromm.serializer.Reader";
@@ -233,11 +233,11 @@ public class ElkrommFactory {
     public static final String SINGLE_KEY_CLASS                     = "org.paternostro.elkromm.ElkrommFactory.SingleKey.class";
     public static final String SINGLE_KEY_DEFAULT                   = "org.paternostro.elkromm.serializer.SingleKey";
 
-    public static final String KEYBOARD_CLASS                       = "org.paternostro.elkromm.ElkrommFactory.Keyboard.class";
-    public static final String KEYBOARD_DEFAULT                     = "org.paternostro.elkromm.serializer.Keyboard";
+    public static final String KEYPAD_CLASS                         = "org.paternostro.elkromm.ElkrommFactory.Keypad.class";
+    public static final String KEYPAD_DEFAULT                       = "org.paternostro.elkromm.serializer.Keypad";
 
-    public static final String SINGLE_KEYBOARD_CLASS                = "org.paternostro.elkromm.ElkrommFactory.SingleKeyboard.class";
-    public static final String SINGLE_KEYBOARD_DEFAULT              = "org.paternostro.elkromm.serializer.SingleKeyboard";
+    public static final String SINGLE_KEYPAD_CLASS                  = "org.paternostro.elkromm.ElkrommFactory.SingleKeypad.class";
+    public static final String SINGLE_KEYPAD_DEFAULT                = "org.paternostro.elkromm.serializer.SingleKeypad";
 
     public static final String PACKET_QUEUE_CLASS                   = "org.paternostro.elkromm.ElkrommFactory.PacketQueue.class";
     public static final String PACKET_QUEUE_DEFAULT                 = "org.paternostro.elkromm.impl.PacketQueueImpl";
@@ -452,14 +452,14 @@ public class ElkrommFactory {
     
     /**
      * Returns the (possibly overridden, via the {@code Properties} passed to
-     * {@link #getFactory()}) serializer for {@link org.paternostro.elkromm.dto.Keyboard[]}.
+     * {@link #getFactory()}) serializer for {@link org.paternostro.elkromm.dto.Keypad[]}.
      *
      * @return the configured serializer
      */
     @SuppressWarnings("unchecked")
-    public ElkrommSerializer<org.paternostro.elkromm.dto.Keyboard[]> getKeyboardsSerializer()
+    public ElkrommSerializer<org.paternostro.elkromm.dto.Keypad[]> getKeypadsSerializer()
     {
-        return (ElkrommSerializer<org.paternostro.elkromm.dto.Keyboard[]>)getSerializer(KEYBOARDS_CLASS, KEYBOARDS_DEFAULT, Keyboards.class);
+        return (ElkrommSerializer<org.paternostro.elkromm.dto.Keypad[]>)getSerializer(KEYPADS_CLASS, KEYPADS_DEFAULT, Keypads.class);
     }
     
     /**
@@ -717,26 +717,26 @@ public class ElkrommFactory {
 
     /**
      * Returns the (possibly overridden, via the {@code Properties} passed to
-     * {@link #getFactory()}) serializer for {@link org.paternostro.elkromm.dto.Keyboard}.
+     * {@link #getFactory()}) serializer for {@link org.paternostro.elkromm.dto.Keypad}.
      *
      * @return the configured serializer
      */
     @SuppressWarnings("unchecked")
-    public ElkrommSerializer<org.paternostro.elkromm.dto.Keyboard> getKeyboardSerializer()
+    public ElkrommSerializer<org.paternostro.elkromm.dto.Keypad> getKeypadSerializer()
     {
-        return (ElkrommSerializer<org.paternostro.elkromm.dto.Keyboard>)getSerializer(KEYBOARD_CLASS, KEYBOARD_DEFAULT, Keyboard.class);
+        return (ElkrommSerializer<org.paternostro.elkromm.dto.Keypad>)getSerializer(KEYPAD_CLASS, KEYPAD_DEFAULT, Keypad.class);
     }
 
     /**
      * Returns the (possibly overridden, via the {@code Properties} passed to
-     * {@link #getFactory()}) serializer for {@link org.paternostro.elkromm.dto.SingleKeyboard}.
+     * {@link #getFactory()}) serializer for {@link org.paternostro.elkromm.dto.SingleKeypad}.
      *
      * @return the configured serializer
      */
     @SuppressWarnings("unchecked")
-    public ElkrommSerializer<org.paternostro.elkromm.dto.SingleKeyboard> getSingleKeyboardSerializer()
+    public ElkrommSerializer<org.paternostro.elkromm.dto.SingleKeypad> getSingleKeypadSerializer()
     {
-        return (ElkrommSerializer<org.paternostro.elkromm.dto.SingleKeyboard>)getSerializer(SINGLE_KEYBOARD_CLASS, SINGLE_KEYBOARD_DEFAULT, SingleKeyboard.class);
+        return (ElkrommSerializer<org.paternostro.elkromm.dto.SingleKeypad>)getSerializer(SINGLE_KEYPAD_CLASS, SINGLE_KEYPAD_DEFAULT, SingleKeypad.class);
     }
 
     /**

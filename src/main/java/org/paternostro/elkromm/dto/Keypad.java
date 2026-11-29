@@ -11,7 +11,7 @@ import org.paternostro.elkromm.ElkrommFacade;
  * <p>
  * Copyright Ugo Paternostro 2017-2026. Licensed under the EUPL-1.2 or later.
  */
-public class Keyboard implements Serializable, Comparable<Keyboard>
+public class Keypad implements Serializable, Comparable<Keypad>
 {
     /**
      * Bitmask of keypad sound/behavior enablings.
@@ -185,7 +185,7 @@ public class Keyboard implements Serializable, Comparable<Keyboard>
      * @param audioFeatures a valid {@link AudioFeatures} bitmask
      * @param name display name
      */
-    public Keyboard(int address, String version, Input firstInput, Input secondInput, byte enablings, boolean[] associatedPartitions, byte audioFeatures, String name)
+    public Keypad(int address, String version, Input firstInput, Input secondInput, byte enablings, boolean[] associatedPartitions, byte audioFeatures, String name)
     {
         setAddress(address);
         setVersion(version);
@@ -397,7 +397,7 @@ public class Keyboard implements Serializable, Comparable<Keyboard>
      * @return the result of comparing the two addresses
      */
     @Override
-    public int compareTo(Keyboard o) {
+    public int compareTo(Keypad o) {
         return Integer.compare(this.getAddress(), o.getAddress());
     }
 }

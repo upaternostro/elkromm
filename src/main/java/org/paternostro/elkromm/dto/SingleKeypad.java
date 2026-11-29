@@ -5,25 +5,25 @@ import java.io.Serializable;
 import org.paternostro.elkromm.ElkrommFacade;
 
 /**
- * A single {@link Keyboard} (keypad) configuration paired with its index,
+ * A single {@link Keypad} (keypad) configuration paired with its index,
  * for the {@code KEYPAD_PROGRAMMING} single-instance write command.
  * <p>
  * Copyright Ugo Paternostro 2017-2026. Licensed under the EUPL-1.2 or later.
  */
-public class SingleKeyboard implements Serializable {
-    private byte        index;
-    private Keyboard    keyboard
+public class SingleKeypad implements Serializable {
+    private byte    index;
+    private Keypad  keypad
     ;
 
     /**
      * Creates a new single-keypad write.
      *
      * @param index 1-based position of the keypad in its array
-     * @param keyboard the keypad configuration
+     * @param keypad the keypad configuration
      */
-    public SingleKeyboard(byte index, Keyboard keyboard) {
+    public SingleKeypad(byte index, Keypad keypad) {
         setIndex(index);
-        setKeyboard(keyboard);
+        setKeypad(keypad);
     }
 
     /**
@@ -52,25 +52,25 @@ public class SingleKeyboard implements Serializable {
      *
      * @return the keypad
      */
-    public Keyboard getKeyboard() {
-        return keyboard;
+    public Keypad getKeypad() {
+        return keypad;
     }
 
     /**
      * Sets the keypad configuration.
      *
-     * @param keyboard the keypad to set, not {@code null}
-     * @throws IllegalArgumentException if {@code keyboard} is {@code null}
+     * @param keypad the keypad to set, not {@code null}
+     * @throws IllegalArgumentException if {@code keypad} is {@code null}
      */
-    public void setKeyboard(Keyboard keyboard) {
-        if (keyboard == null) throw new IllegalArgumentException("Missing mandatory keyboard");
+    public void setKeypad(Keypad keypad) {
+        if (keypad == null) throw new IllegalArgumentException("Missing mandatory keypad");
 
-        this.keyboard = keyboard;
+        this.keypad = keypad;
     }
 
     @Override
     public String toString() {
-        StringBuffer sb = new StringBuffer(getClass().getSimpleName()).append("{index=").append(index).append(", keyboard=").append(keyboard).append("}");
+        StringBuffer sb = new StringBuffer(getClass().getSimpleName()).append("{index=").append(index).append(", keypad=").append(keypad).append("}");
 
         return sb.toString();
     }

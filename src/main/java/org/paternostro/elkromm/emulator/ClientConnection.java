@@ -26,7 +26,7 @@ import org.paternostro.elkromm.dto.Login;
 import org.paternostro.elkromm.dto.PartitionArming;
 import org.paternostro.elkromm.dto.Reader;
 import org.paternostro.elkromm.dto.SingleCredential;
-import org.paternostro.elkromm.dto.SingleKeyboard;
+import org.paternostro.elkromm.dto.SingleKeypad;
 import org.paternostro.elkromm.dto.SingleSMS;
 import org.paternostro.elkromm.dto.User;
 import org.paternostro.elkromm.dto.UserEnablings;
@@ -196,9 +196,9 @@ public class ClientConnection extends Thread {
                     this.model.computeChecksum();
                     break;
                 case KEYPAD_PROGRAMMING:
-                    SingleKeyboard  singleKeyboard = ElkrommFactory.getFactory().getSingleKeyboardSerializer().deserialize(totalPayload);
+                    SingleKeypad  singleKeypad = ElkrommFactory.getFactory().getSingleKeypadSerializer().deserialize(totalPayload);
 
-                    this.model.getKeyboards()[singleKeyboard.getIndex() - 1] = singleKeyboard.getKeyboard();
+                    this.model.getKeypads()[singleKeypad.getIndex() - 1] = singleKeypad.getKeypad();
                     this.model.computeChecksum();
                     break;
                 case ARM_DISARM_PARTITION:
@@ -250,7 +250,7 @@ public class ClientConnection extends Thread {
                     this.model.computeChecksum();
                     break;
                 case SET_KEYPADS:
-                    this.model.setKeyboards(ElkrommFactory.getFactory().getKeyboardsSerializer().deserialize(totalPayload));
+                    this.model.setKeypads(ElkrommFactory.getFactory().getKeypadsSerializer().deserialize(totalPayload));
                     this.model.computeChecksum();
                     break;
                 default:
@@ -373,7 +373,7 @@ public class ClientConnection extends Thread {
                                 enqueuePayload(packet, payload, packetQueue);
                                 break;
                             case KEYPADS:
-                                payload = ElkrommFactory.getFactory().getKeyboardsSerializer().serialize(model.getKeyboards());
+                                payload = ElkrommFactory.getFactory().getKeypadsSerializer().serialize(model.getKeypads());
                                 enqueuePayload(packet, payload, packetQueue);
                                 break;
                             case TIME_PROGRAMMER:

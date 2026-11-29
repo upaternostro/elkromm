@@ -65,7 +65,7 @@ The library is organized in five packages:
 - `org.paternostro.elkromm` — public API: the `ElkrommFacade` interface, `ElkrommFactory`
   to obtain instances, `ElkronCommand` (the protocol's command codes), and shared utilities
 - `org.paternostro.elkromm.dto` — the data model: one class per configuration/status
-  concept (areas, partitions, users, keys, inputs, keyboards, readers, expansions, phone
+  concept (areas, partitions, users, keys, inputs, keypads, readers, expansions, phone
   numbers, ...), independent of how it's represented on the wire
 - `org.paternostro.elkromm.packet` — on-the-wire packet framing, one class per protocol
   command
@@ -125,7 +125,7 @@ not present falls back to its default value below.
 | `org.paternostro.elkromm.emulator.port` | `8030` | TCP port the emulator listens on |
 | `org.paternostro.elkromm.emulator.plant.code` | `55555555` | Plant code the emulator expects at login |
 | `org.paternostro.elkromm.emulator.technical.code` | `000000` | Technician PIN the emulator expects at login |
-| `org.paternostro.elkromm.emulator.keyboards` | `0` | Number of keypads connected to the emulated panel |
+| `org.paternostro.elkromm.emulator.keypads` | `0` | Number of keypads connected to the emulated panel |
 | `org.paternostro.elkromm.emulator.readers` | `0` | Number of readers connected to the emulated panel |
 | `org.paternostro.elkromm.emulator.expansions` | `0` | Number of expansion boards connected to the emulated panel (not counting the one embedded in the panel) |
 | `org.paternostro.elkromm.emulator.areas` | `0` | Number of areas of the emulated panel |

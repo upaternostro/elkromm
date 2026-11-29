@@ -130,7 +130,7 @@ Command	| Type	| Meaning	| Data		| Panel reply	| Notes
 0x70	| Read (hypothesis)	| EVENT LOG	| TBD	| TBD	| packetClass not implemented (FIXME in the code) — log reading
 0x91	| Single-instance write	| EXPANSION PROGRAMMING	| TBD	| TBD	| packetClass not implemented (FIXME in the code)
 0xe1	| Write	| SET EXPANSIONS	| data packet(s) 0xe1 carrying all the expansions, same payload as the read command 0x51, see [Block B](#block-b)	| 0x16 (SYN)	| packetClass: `SetExpansions`; block write of all the expansions, the unit embedded in the panel included. Exposed by `ElkrommFacade.setExpansions()`; handled by the emulator, not yet sent by the library to a real panel
-0xe2	| Write	| SET KEYPADS	| data packet(s) 0xe2 carrying all the keypads, same payload as the read command 0x52, see [Keypads](#keypads)	| 0x16 (SYN)	| packetClass: `SetKeypads`; block write of all the keypads. Exposed by `ElkrommFacade.setKeyboards()`; handled by the emulator, not yet sent by the library to a real panel
+0xe2	| Write	| SET KEYPADS	| data packet(s) 0xe2 carrying all the keypads, same payload as the read command 0x52, see [Keypads](#keypads)	| 0x16 (SYN)	| packetClass: `SetKeypads`; block write of all the keypads. Exposed by `ElkrommFacade.setKeypads()`; handled by the emulator, not yet sent by the library to a real panel
 0xe4	| Write	| SET TIME PROGRAMMER	| 131-byte packet, see [Time programmer and Day class commands](#time-programmer-and-day-class-commands)	| 0x16 (SYN)	| packetClass: `SetTimeProgrammer`
 0xe5	| Write	| SET PARTITIONS AND AREAS	| TBD	| TBD	| packetClass: `SetAreasAndPartitions`, never documented
 0xe6	| Write	| SET PHONE PARAMETERS	| 20-byte packet, see [Phone parameters](#phone-parameters)	| 0x16 (SYN)	| packetClass: `SetPhoneParameters`
@@ -140,7 +140,7 @@ Command	| Type	| Meaning	| Data		| Panel reply	| Notes
 0xeb	| Write	| SET USERS	| TBD	| TBD	| packetClass: `SetUsers`, never documented
 0xec	| Write	| SET KEYS	| TBD	| TBD	| packetClass: `SetKeys`, never documented
 0xa0	| Single-instance write	| SMS PROGRAMMING	| `SMSIndex` index + ASCII text, see [SMS](#sms)	| 0x16 (SYN)	| packetClass: `SMSProgramming`. Confirmed via `ElkrommFacadeImpl.setSMS()`, DTO `SingleSMS`(index: `SMSIndex`, `SMS`), fully reachable from the public facade
-0x92	| Single-instance write	| KEYPAD PROGRAMMING	| TBD	| TBD	| packetClass: `KeypadProgramming`, see [Keypad programming](#keypad-programming) (data present, command code not yet linked in this document). Confirmed via `ElkrommFacadeImpl.setKeyboard()`, DTO `SingleKeyboard`(index, `Keyboard`), fully reachable from the public facade
+0x92	| Single-instance write	| KEYPAD PROGRAMMING	| TBD	| TBD	| packetClass: `KeypadProgramming`, see [Keypad programming](#keypad-programming) (data present, command code not yet linked in this document). Confirmed via `ElkrommFacadeImpl.setKeypad()`, DTO `SingleKeypad`(index, `Keypad`), fully reachable from the public facade
 0x52	| Read	| KEYPADS	| TBD	| TBD	| packetClass: `Keypads`, see [Keypads](#keypads) (data present, command code not yet linked)
 0x53	| Read	| READERS	| TBD	| TBD	| packetClass: `Readers`, never documented
 0x93	| Single-instance write	| READER PROGRAMMING	| TBD	| TBD	| packetClass: `Reader`, never documented. Reachable via `ElkrommFacadeImpl.setReader()`, but marked `// FIXME: da provare!?!?` (to be tested) in the code — implemented but **unverified**. Note: here the index is implicit in the `Reader` DTO's own `address` field, there's no separate `SingleReader` wrapper

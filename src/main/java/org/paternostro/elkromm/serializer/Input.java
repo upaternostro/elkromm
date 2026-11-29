@@ -12,7 +12,7 @@ import org.paternostro.elkromm.dto.Input.Video;
 /**
  * {@link org.paternostro.elkromm.dto.Input} serializer, DTO &harr; byte array.
  * <p>
- * Shared structure (38 bytes), used within each expansion (up to 8 per expansion, {@link Expansions}) and for the two onboard inputs of each {@link Keyboard}/{@link Reader}.
+ * Shared structure (38 bytes), used within each expansion (up to 8 per expansion, {@link Expansions}) and for the two onboard inputs of each {@link Keypad}/{@link Reader}.
  * A slot with {@code logicNumber} (offset 0x00) set to {@code 0x00} is considered unused — <b>the panel does not reliably zero the other fields in this case</b>: {@code Specialization}
  * in particular can retain the value left over from the input's last real configuration (verified: an input reconfigured from {@code DELAYED} to {@code NOT_USED} kept reporting {@code DELAYED},
  * then later changed to {@code IMMEDIATE} after that input was used again for other tests). For this reason this serializer <b>always deserializes</b> an object (even for unused slots), instead
@@ -43,7 +43,7 @@ import org.paternostro.elkromm.dto.Input.Video;
  * Copyright Ugo Paternostro 2017-2026. Licensed under the EUPL-1.2 or later.
  * 
  * @usedby {@link Expansions}
- * @usedby {@link Keyboard}
+ * @usedby {@link Keypad}
  * @usedby {@link Reader}
  */
 public class Input implements ElkrommSerializer<org.paternostro.elkromm.dto.Input>

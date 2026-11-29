@@ -31,7 +31,7 @@ import org.paternostro.elkromm.dto.Output;
  * (relative offset {@link #EXPANSION_INPUTS_OFFSET} + i&times;{@link org.paternostro.elkromm.serializer.Input#PAYLOAD_SIZE} + {@link org.paternostro.elkromm.serializer.Input#SENSITIVITY_FLAGS_OFFSET} for the i-th input) — see {@link Input}. The current code applies this double correction before verifying the checksum, and throws an exception if it
  * still doesn't match.
  * <p>
- * <b>The exact same phenomenon has been confirmed on real hardware on {@link Keyboards} too</b> (the only difference being that a single byte is enough there instead of two — see the dedicated 
+ * <b>The exact same phenomenon has been confirmed on real hardware on {@link Keypads} too</b> (the only difference being that a single byte is enough there instead of two — see the dedicated 
  * section), reinforcing the idea that it's an architectural pattern of the panel (dynamic status "tucked into" otherwise-static configuration bytes), not a peculiarity of expansions alone. 
  * The same fix (2 trailing bytes + bit {@code 0x10} on the two onboard inputs) has been applied <b>by analogy, "on faith"</b>, to {@link Readers} too — unverifiable on the author's hardware, 
  * who owns no physical readers. For this reason, on Readers only, the checksum check remains a {@code logger.warn()} instead of an exception: if the hypothesis turned out to be wrong on some 
