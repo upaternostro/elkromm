@@ -40,6 +40,12 @@ following the [Keep a Changelog](https://keepachangelog.com/) convention (Added 
 - Release archive built by Maven (jar, dependencies in `lib/`, `CHANGELOG.md`)
 
 ### Changed
+- `ElkrommFacade` now throws `IllegalStateException` in the event of methods invoked in the wrong order (i.e.: send
+  a packet when the facade is not connected, ...) and `ElkromException` on protocol errors (no `SYN`/`ACK` received),
+  both instead of `AssertionError`
+- **Breaking:** the packet classes now validate their parameters with `IllegalArgumentException` instead of `assert`,
+  so malformed packets are refused also when assertions are disabled; `ElkrommPacket.packetFactoryAllocate()` reports
+  the cause of the refusal in the `ElkrommException`
 - **Breaking:** `Credential.Enabling` is now handled as a bitmask (`ENABLED` = `0x01`, `ALWAYS_ENABLED` = `0x02`,
   both = `0x03`): the constructors of `Credential`, `User` and `Key` and `setEnabling()` take a `byte` instead of
   an `Enabling`, and `Enabling.UNKNOWN` was removed

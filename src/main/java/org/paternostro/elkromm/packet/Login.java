@@ -10,10 +10,10 @@ public class Login extends ElkrommPacket {
     public Login(int plantCode12, int plantCode34, int totalPackets, int index, int dataLength, byte[] data) {
         super(Direction.FROM_CLIENT, plantCode12, plantCode34, totalPackets, index, dataLength, ElkronCommand.LOGIN.getValue(), data);
 
-        assert totalPackets == 0 : "Login: totalPackets: expected 0, found " + totalPackets;
-        assert index == 0 : "Login: index: expected 0, found " + index;
-        assert dataLength == org.paternostro.elkromm.serializer.Login.PAYLOAD_SIZE : "Login: dataLength: expected " + org.paternostro.elkromm.serializer.Login.PAYLOAD_SIZE + ", found " + dataLength;
-        assert data != null && data.length == org.paternostro.elkromm.serializer.Login.PAYLOAD_SIZE : "Login: data: mismatch in data length";
+        if (totalPackets != 0) throw new IllegalArgumentException("Login: totalPackets: expected 0, found " + totalPackets);
+        if (index != 0) throw new IllegalArgumentException("Login: index: expected 0, found " + index);
+        if (dataLength != org.paternostro.elkromm.serializer.Login.PAYLOAD_SIZE) throw new IllegalArgumentException("Login: dataLength: expected " + org.paternostro.elkromm.serializer.Login.PAYLOAD_SIZE + ", found " + dataLength);
+        if (!(data != null && data.length == org.paternostro.elkromm.serializer.Login.PAYLOAD_SIZE)) throw new IllegalArgumentException("Login: data: mismatch in data length");
     }
 
     public Login(int plantCode12, int plantCode34, org.paternostro.elkromm.dto.Login login) {

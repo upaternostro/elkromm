@@ -144,7 +144,7 @@ public class ElkrommFacadeCloseTest {
         try {
             facade.disconnect();
             fail("disconnect() must fail while logged in");
-        } catch (AssertionError e) {
+        } catch (IllegalStateException e) {
             // Wrong status (still logged in)
         }
 
@@ -168,7 +168,7 @@ public class ElkrommFacadeCloseTest {
         try {
             notInitialized.disconnect();
             fail("disconnect() must fail when not initialized");
-        } catch (AssertionError e) {
+        } catch (IllegalStateException e) {
             // Wrong status (not initialized)
         }
     }

@@ -18,6 +18,14 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 /**
+ * Base class of all the packets exchanged with the panel.
+ * <p>
+ * Every packet class validates its constructor parameters, the common ones here and those specific to its
+ * command (for example the number of packets or the length of the payload) in its own constructor, and refuses
+ * the wrong ones with an {@link IllegalArgumentException}, whether assertions are enabled or not; the subclasses
+ * do not repeat this in their Javadoc. A packet built from received data, through {@link #deserialize(InputStream)}
+ * or {@link #packetFactoryAllocate}, reports the refusal as an {@link ElkrommException} that has it as its cause.
+ * <p>
  * Copyright Ugo Paternostro 2017-2026. Licensed under the EUPL-1.2 or later.
  */
 public class ElkrommPacket {
@@ -49,14 +57,16 @@ public class ElkrommPacket {
      * @param dataLength the length of {@code data}, between 0 and 255
      * @param command the command code, between 1 and 255, see {@link ElkronCommand}
      * @param data the portion of the payload carried by this packet, {@code null} or empty if {@code dataLength} is 0
+     * @throws IllegalArgumentException if a parameter is out of range or inconsistent with the others, e.g.
+     *                                  {@code dataLength} different from the length of {@code data}
      */
     public ElkrommPacket(Direction direction, int plantCode12, int plantCode34, int totalPackets, int index, int dataLength, int command, byte[] data) {
-        assert direction != null : "ElkrommPacket: missing mandatory direction";
-        assert totalPackets >= 0 && totalPackets < 256 : "ElkrommPacket: totalPackets: expected [0,255], found " + totalPackets;
-        assert index >= 0 && index <= totalPackets : "ElkrommPacket: index: expected [0," + totalPackets + "], found " + index;
-        assert dataLength >= 0 && dataLength < 256 : "ElkrommPacket: dataLength: expected [0,255], found " + dataLength;
-        assert command > 0 && command < 256 : "ElkrommPacket: command: expected [1,255], found " + command;
-        assert (dataLength == 0 && (data == null || data.length == 0)) || (dataLength > 0 && data != null && data.length == dataLength) : "ElkrommPacket: data: mismatch in data length, expected: " + dataLength + ", got: " + (data == null ? "null" : data.length);
+        if (direction == null) throw new IllegalArgumentException("ElkrommPacket: missing mandatory direction");
+        if (!(totalPackets >= 0 && totalPackets < 256)) throw new IllegalArgumentException("ElkrommPacket: totalPackets: expected [0,255], found " + totalPackets);
+        if (!(index >= 0 && index <= totalPackets)) throw new IllegalArgumentException("ElkrommPacket: index: expected [0," + totalPackets + "], found " + index);
+        if (!(dataLength >= 0 && dataLength < 256)) throw new IllegalArgumentException("ElkrommPacket: dataLength: expected [0,255], found " + dataLength);
+        if (!(command > 0 && command < 256)) throw new IllegalArgumentException("ElkrommPacket: command: expected [1,255], found " + command);
+        if (!((dataLength == 0 && (data == null || data.length == 0)) || (dataLength > 0 && data != null && data.length == dataLength))) throw new IllegalArgumentException("ElkrommPacket: data: mismatch in data length, expected: " + dataLength + ", got: " + (data == null ? "null" : data.length));
         
         this.direction      = direction;
         this.plantCode12    = plantCode12;
@@ -229,7 +239,13 @@ public class ElkrommPacket {
         
         try {
             retval = cmd.getPacketClass().getConstructor(constructorParametersClasses).newInstance(constructorParametersValues);
-        } catch (InstantiationException | IllegalAccessException | IllegalArgumentException | InvocationTargetException
+        } catch (InvocationTargetException e) {
+            // The constructor refused the data: report its own message, not the reflection wrapper
+            Throwable cause = (e.getCause() != null) ? e.getCause() : e;
+
+            logger.error("Error allocating packet for: " + cmd, cause);
+            throw new ElkrommException("Error allocating packet for: " + cmd + ": " + cause.getMessage(), cause);
+        } catch (InstantiationException | IllegalAccessException | IllegalArgumentException
                 | NoSuchMethodException | SecurityException e) {
             logger.error("Error allocating packet for: " + cmd, e);
             throw new ElkrommException("Error allocating packet for: " + cmd, e);

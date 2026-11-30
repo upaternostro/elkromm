@@ -290,6 +290,7 @@ public interface ElkrommFacade extends AutoCloseable
      * @param port TCP port the panel is listening on (protocol default: 8030)
      * @param plantCode installer/plant identification code, used later at {@link #login(int, int)} time
      * @throws IOException if the underlying endpoint cannot be prepared
+     * @throws IllegalStateException if already initialized
      * @since 0.1
      */
     void init(InetAddress inetAddr, int port, int plantCode) throws IOException;
@@ -306,6 +307,7 @@ public interface ElkrommFacade extends AutoCloseable
      *
      * @param endpoint the endpoint to communicate through
      * @param plantCode installer/plant identification code, used later at {@link #login(int, int)} time
+     * @throws IllegalStateException if already initialized
      * @since 0.4
      */
     void init(Endpoint endpoint, int plantCode);
@@ -321,6 +323,7 @@ public interface ElkrommFacade extends AutoCloseable
     /**
      * Opens the connection to the panel (or emulator) configured by {@code init}.
      *
+     * @throws IllegalStateException if not currently initialized
      * @throws ElkrommException if the connection cannot be established
      * @since 0.1
      */
@@ -336,7 +339,7 @@ public interface ElkrommFacade extends AutoCloseable
      * everything down in one call.
      *
      * @throws ElkrommException if an error occurs while disconnecting
-     * @throws AssertionError if the facade is not initialized or is still
+     * @throws IllegalStateException if the facade is not initialized or is still
      *         logged in ({@link Status#ST_LOGGED_IN})
      * @since 0.1
      */
@@ -367,6 +370,7 @@ public interface ElkrommFacade extends AutoCloseable
      *
      * @param plantCode installer/plant identification code
      * @param technicalCode installer's technical access code
+     * @throws IllegalStateException if not currently connected
      * @throws ElkrommException if the handshake fails (e.g. wrong codes, protocol error)
      * @since 0.1
      */
@@ -375,6 +379,7 @@ public interface ElkrommFacade extends AutoCloseable
     /**
      * Sends a keepalive (SEND) to the panel.
      *
+     * @throws IllegalStateException if not currently logged in
      * @throws ElkrommException if the keepalive fails
      * @since 0.1
      */
@@ -384,6 +389,7 @@ public interface ElkrommFacade extends AutoCloseable
      * Reads areas and partitions configuration ("blocco A").
      *
      * @return the areas/partitions configuration
+     * @throws IllegalStateException if not currently logged in
      * @throws ElkrommException if the read fails
      * @since 0.1
      */
@@ -393,6 +399,7 @@ public interface ElkrommFacade extends AutoCloseable
      * Reads which partitions are currently armed.
      *
      * @return the current system (partition arming) status
+     * @throws IllegalStateException if not currently logged in
      * @throws ElkrommException if the read fails
      * @since 0.1
      */
@@ -403,6 +410,7 @@ public interface ElkrommFacade extends AutoCloseable
      *
      * @param partition the partition to act on
      * @param arm {@code true} to arm, {@code false} to disarm
+     * @throws IllegalStateException if not currently logged in
      * @throws ElkrommException if the command fails
      * @since 0.1 (as {@code armDisarmSector} before 0.5)
      */
@@ -413,6 +421,7 @@ public interface ElkrommFacade extends AutoCloseable
      * as returned by the panel.
      *
      * @return the raw input status bytes
+     * @throws IllegalStateException if not currently logged in
      * @throws ElkrommException if the read fails
      * @since 0.5
      */
@@ -422,6 +431,7 @@ public interface ElkrommFacade extends AutoCloseable
      * Reads the status of all inputs, grouped by {@link InputStatus} flag.
      *
      * @return a map from each status flag to the (1-based) ordinals of the inputs currently in that state
+     * @throws IllegalStateException if not currently logged in
      * @throws ElkrommException if the read fails
      * @since 0.1
      */
@@ -432,6 +442,7 @@ public interface ElkrommFacade extends AutoCloseable
      *
      * @param inputOrdinal 1-based ordinal of the input to act on
      * @param exclude {@code true} to exclude, {@code false} to include
+     * @throws IllegalStateException if not currently logged in
      * @throws ElkrommException if the command fails
      * @since 0.1
      */
@@ -441,6 +452,7 @@ public interface ElkrommFacade extends AutoCloseable
      * Reads the addresses of all peripheral units (keypads, readers, expansions).
      *
      * @return the peripheral unit addresses
+     * @throws IllegalStateException if not currently logged in
      * @throws ElkrommException if the read fails
      * @since 0.1
      */
@@ -451,6 +463,7 @@ public interface ElkrommFacade extends AutoCloseable
      * configuration changes without re-reading every block.
      *
      * @return the current checksums
+     * @throws IllegalStateException if not currently logged in
      * @throws ElkrommException if the read fails
      * @since 0.1
      */
@@ -460,6 +473,7 @@ public interface ElkrommFacade extends AutoCloseable
      * Reads all user credentials.
      *
      * @return the configured users
+     * @throws IllegalStateException if not currently logged in
      * @throws ElkrommException if the read fails
      * @since 0.1
      */
@@ -469,6 +483,7 @@ public interface ElkrommFacade extends AutoCloseable
      * Reads all proximity key credentials.
      *
      * @return the configured keys
+     * @throws IllegalStateException if not currently logged in
      * @throws ElkrommException if the read fails
      * @since 0.1
      */
@@ -478,6 +493,7 @@ public interface ElkrommFacade extends AutoCloseable
      * Reads all expansion units ("blocco B").
      *
      * @return the configured expansions
+     * @throws IllegalStateException if not currently logged in
      * @throws ElkrommException if the read fails
      * @since 0.1
      */
@@ -487,6 +503,7 @@ public interface ElkrommFacade extends AutoCloseable
      * Reads which users are currently enabled.
      *
      * @return a flag array, one entry per user, {@code true} if enabled
+     * @throws IllegalStateException if not currently logged in
      * @throws ElkrommException if the read fails
      * @since 0.1
      */
@@ -497,6 +514,7 @@ public interface ElkrommFacade extends AutoCloseable
      *
      * @param userOrdinal 1-based ordinal of the user to act on (user 0 is TECNICO/installer)
      * @param enable {@code true} to enable, {@code false} to disable
+     * @throws IllegalStateException if not currently logged in
      * @throws ElkrommException if the command fails
      * @since 0.1
      */
@@ -505,6 +523,7 @@ public interface ElkrommFacade extends AutoCloseable
     /**
      * Logs out of the current session, without closing the underlying connection.
      *
+     * @throws IllegalStateException if not currently initialized
      * @throws ElkrommException if the logout fails
      * @since 0.1
      */
@@ -515,6 +534,7 @@ public interface ElkrommFacade extends AutoCloseable
      * Reads all configured keypads.
      *
      * @return the configured keypads
+     * @throws IllegalStateException if not currently logged in
      * @throws ElkrommException if the read fails
      * @since 0.3 (as {@code getKeyboards} before 0.6)
      */
@@ -524,6 +544,7 @@ public interface ElkrommFacade extends AutoCloseable
      * Reads general system parameters and enablings.
      *
      * @return the current parameters/enablings
+     * @throws IllegalStateException if not currently logged in
      * @throws ElkrommException if the read fails
      * @since 0.3
      */
@@ -533,6 +554,7 @@ public interface ElkrommFacade extends AutoCloseable
      * Reads the per-phone-number event sending codes.
      *
      * @return the current sending codes
+     * @throws IllegalStateException if not currently logged in
      * @throws ElkrommException if the read fails
      * @since 0.3
      */
@@ -542,6 +564,7 @@ public interface ElkrommFacade extends AutoCloseable
      * Reads the telephone dialer parameters.
      *
      * @return the current phone parameters
+     * @throws IllegalStateException if not currently logged in
      * @throws ElkrommException if the read fails
      * @since 0.3
      */
@@ -551,6 +574,7 @@ public interface ElkrommFacade extends AutoCloseable
      * Reads the PSTN/GSM line configuration.
      *
      * @return the current PSTN/GSM configuration
+     * @throws IllegalStateException if not currently logged in
      * @throws ElkrommException if the read fails
      * @since 0.3
      */
@@ -560,6 +584,7 @@ public interface ElkrommFacade extends AutoCloseable
      * Reads all configured proximity key readers.
      *
      * @return the configured readers
+     * @throws IllegalStateException if not currently logged in
      * @throws ElkrommException if the read fails
      * @since 0.3
      */
@@ -569,6 +594,7 @@ public interface ElkrommFacade extends AutoCloseable
      * Reads the configured SMS message texts.
      *
      * @return the configured SMS messages
+     * @throws IllegalStateException if not currently logged in
      * @throws ElkrommException if the read fails
      * @since 0.3
      */
@@ -578,6 +604,7 @@ public interface ElkrommFacade extends AutoCloseable
      * Reads the C200B (remote alarm receiver) configuration.
      *
      * @return the current C200B configuration
+     * @throws IllegalStateException if not currently logged in
      * @throws ElkrommException if the read fails
      * @since 0.3
      */
@@ -587,6 +614,7 @@ public interface ElkrommFacade extends AutoCloseable
      * Reads the weekly time programmer configuration.
      *
      * @return the current time programmer configuration
+     * @throws IllegalStateException if not currently logged in
      * @throws ElkrommException if the read fails
      * @since 0.3
      */
@@ -597,6 +625,7 @@ public interface ElkrommFacade extends AutoCloseable
      *
      * @param partitions bitmask (see {@link Partition}) selecting which partitions to act on
      * @param armingMask bitmask of the same shape, with a bit set for each partition to arm
+     * @throws IllegalStateException if not currently logged in
      * @throws ElkrommException if the command fails
      * @since 0.3 (as {@code armDisarmSectors} before 0.5)
      */
@@ -607,6 +636,7 @@ public interface ElkrommFacade extends AutoCloseable
      * Writes general system parameters and enablings.
      *
      * @param parametersEnablings the parameters/enablings to write
+     * @throws IllegalStateException if not currently logged in
      * @throws ElkrommException if the write fails
      * @since 0.3
      */
@@ -616,6 +646,7 @@ public interface ElkrommFacade extends AutoCloseable
      * Writes areas and partitions configuration ("blocco A").
      *
      * @param areasAndPartitions the configuration to write
+     * @throws IllegalStateException if not currently logged in
      * @throws ElkrommException if the write fails
      * @since 0.3
      */
@@ -625,6 +656,7 @@ public interface ElkrommFacade extends AutoCloseable
      * Writes the telephone dialer parameters.
      *
      * @param phoneParameters the parameters to write
+     * @throws IllegalStateException if not currently logged in
      * @throws ElkrommException if the write fails
      * @since 0.3
      */
@@ -634,6 +666,7 @@ public interface ElkrommFacade extends AutoCloseable
      * Writes the per-phone-number event sending codes.
      *
      * @param phoneNumbersSendingCodes the sending codes to write
+     * @throws IllegalStateException if not currently logged in
      * @throws ElkrommException if the write fails
      * @since 0.3
      */
@@ -643,6 +676,7 @@ public interface ElkrommFacade extends AutoCloseable
      * Writes the C200B (remote alarm receiver) configuration.
      *
      * @param c200bParameters the configuration to write
+     * @throws IllegalStateException if not currently logged in
      * @throws ElkrommException if the write fails
      * @since 0.3
      */
@@ -652,6 +686,7 @@ public interface ElkrommFacade extends AutoCloseable
      * Writes all configured SMS message texts in a single block.
      *
      * @param sMSs the SMS messages to write
+     * @throws IllegalStateException if not currently logged in
      * @throws ElkrommException if the write fails
      * @since 0.3
      */
@@ -661,6 +696,7 @@ public interface ElkrommFacade extends AutoCloseable
      * Writes the PSTN/GSM line configuration.
      *
      * @param pSTNGSM the configuration to write
+     * @throws IllegalStateException if not currently logged in
      * @throws ElkrommException if the write fails
      * @since 0.3
      */
@@ -670,6 +706,7 @@ public interface ElkrommFacade extends AutoCloseable
      * Writes all user credentials in a single block.
      *
      * @param users the users to write
+     * @throws IllegalStateException if not currently logged in
      * @throws ElkrommException if the write fails
      * @since 0.3
      */
@@ -679,6 +716,7 @@ public interface ElkrommFacade extends AutoCloseable
      * Writes all proximity key credentials in a single block.
      *
      * @param keys the keys to write
+     * @throws IllegalStateException if not currently logged in
      * @throws ElkrommException if the write fails
      * @since 0.3
      */
@@ -688,6 +726,7 @@ public interface ElkrommFacade extends AutoCloseable
      * Writes a single SMS message, identified by its index.
      *
      * @param sMS the message (with its index) to write
+     * @throws IllegalStateException if not currently logged in
      * @throws ElkrommException if the write fails
      * @since 0.3
      */
@@ -697,6 +736,7 @@ public interface ElkrommFacade extends AutoCloseable
      * Writes the configuration of a single keypad, identified by its index.
      *
      * @param keypad the keypad configuration (with its index) to write
+     * @throws IllegalStateException if not currently logged in
      * @throws ElkrommException if the write fails
      * @since 0.3 (as {@code setKeyboard} before 0.6)
      */
@@ -710,6 +750,7 @@ public interface ElkrommFacade extends AutoCloseable
      * separate index wrapper.
      *
      * @param reader the reader configuration to write
+     * @throws IllegalStateException if not currently logged in
      * @throws ElkrommException if the write fails
      * @since 0.3
      */
@@ -720,6 +761,7 @@ public interface ElkrommFacade extends AutoCloseable
      * pre-holiday or holiday).
      *
      * @param dayClassCommands the day class and its scheduled commands
+     * @throws IllegalStateException if not currently logged in
      * @throws ElkrommException if the write fails
      * @since 0.3
      */
@@ -730,6 +772,7 @@ public interface ElkrommFacade extends AutoCloseable
      * Writes the configuration of a single user, identified by its index.
      *
      * @param user the user configuration (with its index) to write
+     * @throws IllegalStateException if not currently logged in
      * @throws ElkrommException if the write fails
      * @since 0.5
      */
@@ -739,6 +782,7 @@ public interface ElkrommFacade extends AutoCloseable
      * Writes the configuration of a single key, identified by its index.
      *
      * @param key the key configuration (with its index) to write
+     * @throws IllegalStateException if not currently logged in
      * @throws ElkrommException if the write fails
      * @since 0.5
      */
@@ -753,6 +797,7 @@ public interface ElkrommFacade extends AutoCloseable
      * whole set; the block checksum is computed by the library.
      *
      * @param readers the configuration of all the readers
+     * @throws IllegalStateException if not currently logged in
      * @throws ElkrommException if the write fails
      * @since 0.6
      */
@@ -764,6 +809,7 @@ public interface ElkrommFacade extends AutoCloseable
      * scheduled commands of every day class.
      *
      * @param timeProgrammer the time programmer configuration
+     * @throws IllegalStateException if not currently logged in
      * @throws ElkrommException if the write fails
      * @since 0.6
      */
@@ -774,6 +820,7 @@ public interface ElkrommFacade extends AutoCloseable
      * ({@link ElkronCommand#SET_EXPANSIONS}), including the unit embedded in the panel.
      *
      * @param expansions the configuration of all the expansions
+     * @throws IllegalStateException if not currently logged in
      * @throws ElkrommException if the write fails
      * @since 0.6
      */
@@ -787,6 +834,7 @@ public interface ElkrommFacade extends AutoCloseable
      * whole set.
      *
      * @param keypads the configuration of all the keypads
+     * @throws IllegalStateException if not currently logged in
      * @throws ElkrommException if the write fails
      * @since 0.6
      */

@@ -9,9 +9,9 @@ public class ArmDisarmPartition extends ElkrommPacket {
     public ArmDisarmPartition(int plantCode12, int plantCode34, int totalPackets, int index, int dataLength, byte[] data) {
         super(Direction.FROM_CLIENT, plantCode12, plantCode34, totalPackets, index, dataLength, ElkronCommand.ARM_DISARM_PARTITION.getValue(), data);
 
-        assert totalPackets == 0 : "ArmDisarmPartition: totalPackets: expected 0, found " + totalPackets;
-        assert index == 0 : "ArmDisarmPartition: index: expected 0, found " + index;
-        assert dataLength == 2 : "ArmDisarmPartition: dataLength: expected 2, found " + dataLength;
-        assert dataLength == 2 && (data == null || data.length == 2) : "ArmDisarmPartition: data: mismatch in data length";
+        if (totalPackets != 0) throw new IllegalArgumentException("ArmDisarmPartition: totalPackets: expected 0, found " + totalPackets);
+        if (index != 0) throw new IllegalArgumentException("ArmDisarmPartition: index: expected 0, found " + index);
+        if (dataLength != 2) throw new IllegalArgumentException("ArmDisarmPartition: dataLength: expected 2, found " + dataLength);
+        if (!(dataLength == 2 && (data == null || data.length == 2))) throw new IllegalArgumentException("ArmDisarmPartition: data: mismatch in data length");
     }
 }

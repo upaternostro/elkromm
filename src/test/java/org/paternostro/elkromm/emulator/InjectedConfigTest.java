@@ -144,7 +144,7 @@ public class InjectedConfigTest {
         try {
             facade.login(PLANT_CODE, TECHNICAL_CODE + 1);
             fail("The emulator must refuse a wrong technical code");
-        } catch (AssertionError e) {
+        } catch (ElkrommException e) {
             // No ACK received: the emulator answered with a NAK
         }
 

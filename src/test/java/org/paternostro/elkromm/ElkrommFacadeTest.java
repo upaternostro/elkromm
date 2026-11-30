@@ -49,7 +49,7 @@ public class ElkrommFacadeTest {
         try {
             facade.ping();
             assertTrue(false);
-        } catch (AssertionError e) {
+        } catch (IllegalStateException e) {
             // Wrong status (not connected)
         } catch (ElkrommException e) {
             // TODO Auto-generated catch block
@@ -68,7 +68,7 @@ public class ElkrommFacadeTest {
         try {
             facade.ping();
             assertTrue(false);
-        } catch (AssertionError e) {
+        } catch (IllegalStateException e) {
             // Wrong status (not logged in)
         } catch (ElkrommException e) {
             // TODO Auto-generated catch block
@@ -106,7 +106,7 @@ public class ElkrommFacadeTest {
         try {
             facade.getSystemStatus();
             assertTrue(false);
-        } catch (AssertionError e) {
+        } catch (IllegalStateException e) {
             // Wrong status (not connected)
         } catch (ElkrommException e) {
             // TODO Auto-generated catch block
@@ -125,7 +125,7 @@ public class ElkrommFacadeTest {
         try {
             facade.getSystemStatus();
             assertTrue(false);
-        } catch (AssertionError e) {
+        } catch (IllegalStateException e) {
             // Wrong status (not logged in)
         } catch (ElkrommException e) {
             // TODO Auto-generated catch block
@@ -160,7 +160,7 @@ public class ElkrommFacadeTest {
         try {
             facade.getSystemStatus();
             assertTrue(false);
-        } catch (AssertionError e) {
+        } catch (IllegalStateException e) {
             // Wrong status (not logged in)
         } catch (ElkrommException e) {
             // TODO Auto-generated catch block
@@ -179,7 +179,7 @@ public class ElkrommFacadeTest {
         try {
             facade.getSystemStatus();
             assertTrue(false);
-        } catch (AssertionError e) {
+        } catch (IllegalStateException e) {
             // Wrong status (not connected)
         } catch (ElkrommException e) {
             // TODO Auto-generated catch block

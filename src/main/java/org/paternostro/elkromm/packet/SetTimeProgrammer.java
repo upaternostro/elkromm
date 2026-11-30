@@ -10,8 +10,8 @@ public class SetTimeProgrammer extends ElkrommPacket {
     public SetTimeProgrammer(int plantCode12, int plantCode34, int totalPackets, int index, int dataLength, byte[] data) {
         super(Direction.FROM_CLIENT, plantCode12, plantCode34, totalPackets, index, dataLength, ElkronCommand.SET_TIME_PROGRAMMER.getValue(), data);
 
-        assert totalPackets == 0 : "SetTimeProgrammer: totalPackets: expected 0, found " + totalPackets;
-        assert index == 0 : "SetTimeProgrammer: index: expected 0, found " + index;
-        assert dataLength == TimeProgrammer.PAYLOAD_SIZE && data != null && data.length == dataLength : "SetTimeProgrammer: data: mismatch in data length";
+        if (totalPackets != 0) throw new IllegalArgumentException("SetTimeProgrammer: totalPackets: expected 0, found " + totalPackets);
+        if (index != 0) throw new IllegalArgumentException("SetTimeProgrammer: index: expected 0, found " + index);
+        if (!(dataLength == TimeProgrammer.PAYLOAD_SIZE && data != null && data.length == dataLength)) throw new IllegalArgumentException("SetTimeProgrammer: data: mismatch in data length");
     }
 }

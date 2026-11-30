@@ -9,8 +9,8 @@ public class PeripheralUnitsAddresses extends ElkrommPacket {
     public PeripheralUnitsAddresses(int plantCode12, int plantCode34, int totalPackets, int index, int dataLength, byte[] data) {
         super(Direction.FROM_CLIENT, plantCode12, plantCode34, 0, 0, dataLength, ElkronCommand.PERIPHERAL_UNITS_ADDRESSES.getValue(), data);
 
-        assert totalPackets == 0 : "PeripheralunitsAddresses: totalPackets: expected 0, found " + totalPackets;
-        assert index == 0 : "PeripheralunitsAddresses: index: expected 0, found " + index;
-        assert (dataLength == 0 && (data == null || data.length == 0)) || (dataLength >= 3 && data != null && data.length == dataLength) : "PeripheralunitsAddresses: data: mismatch in data length";
+        if (totalPackets != 0) throw new IllegalArgumentException("PeripheralunitsAddresses: totalPackets: expected 0, found " + totalPackets);
+        if (index != 0) throw new IllegalArgumentException("PeripheralunitsAddresses: index: expected 0, found " + index);
+        if (!((dataLength == 0 && (data == null || data.length == 0)) || (dataLength >= 3 && data != null && data.length == dataLength))) throw new IllegalArgumentException("PeripheralunitsAddresses: data: mismatch in data length");
     }
 }

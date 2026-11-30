@@ -97,7 +97,7 @@ public class ElkrommFacadeImpl implements ElkrommFacade
     @Override
     public void init(InetAddress inetAddr, int port, int plantCode) throws IOException
     {
-        if (status != Status.ST_NOT_INITIALIZED) throw new AssertionError("Wrong status");
+        if (status != Status.ST_NOT_INITIALIZED) throw new IllegalStateException("Wrong status, expected ST_NOT_INITIALIZED but found " + status);
         
         this.endpoint = EndpointFactory.getFactory().getSocketEndpoint(inetAddr, port);
         this.status = Status.ST_DISCONNECTED;
@@ -107,7 +107,7 @@ public class ElkrommFacadeImpl implements ElkrommFacade
     @Override
     public void init(Endpoint endpoint, int plantCode)
     {
-        if (status != Status.ST_NOT_INITIALIZED) throw new AssertionError("Wrong status");
+        if (status != Status.ST_NOT_INITIALIZED) throw new IllegalStateException("Wrong status, expected ST_NOT_INITIALIZED but found " + status);
         
         this.endpoint = endpoint;
         this.status = Status.ST_DISCONNECTED;
@@ -123,7 +123,7 @@ public class ElkrommFacadeImpl implements ElkrommFacade
     @Override
     public void connect() throws ElkrommException
     {
-        if (status == Status.ST_NOT_INITIALIZED) throw new AssertionError("Wrong status");
+        if (status == Status.ST_NOT_INITIALIZED) throw new IllegalStateException("Wrong status, expected not ST_NOT_INITIALIZED");
         if (status == Status.ST_LOGGED_IN) logout();
         if (status != Status.ST_DISCONNECTED) return;
 
@@ -141,7 +141,7 @@ public class ElkrommFacadeImpl implements ElkrommFacade
     @Override
     public void disconnect() throws ElkrommException
     {
-        if (status == Status.ST_NOT_INITIALIZED || status == Status.ST_LOGGED_IN) throw new AssertionError("Wrong status");
+        if (status == Status.ST_NOT_INITIALIZED || status == Status.ST_LOGGED_IN) throw new IllegalStateException("Wrong status, expected ST_DISCONNECTED or ST_CONNECTED but found " + status);
         if (status == Status.ST_DISCONNECTED) return;
 
         closeEndpoint();
@@ -185,18 +185,18 @@ public class ElkrommFacadeImpl implements ElkrommFacade
     public void login(int plantCode, int technicalCode) throws ElkrommException
     {
         if (status == Status.ST_LOGGED_IN) return;
-        if (status != Status.ST_CONNECTED) throw new AssertionError("Wrong status");
+        if (status != Status.ST_CONNECTED) throw new IllegalStateException("Wrong status, expected ST_LOGGED_IN or ST_CONNECTED but found " + status);
 
         try {
             Thread.sleep(delay);
             new Hello(bcdPlantCode.get(0), bcdPlantCode.get(1)).serialize(os);
             Thread.sleep(delay);
-            if (is.read() != BYTE_ACK) throw new AssertionError("No ACK received");
+            if (is.read() != BYTE_ACK) throw new ElkrommException("No ACK received");
             
             Thread.sleep(delay);
             new org.paternostro.elkromm.packet.Login(bcdPlantCode.get(0), bcdPlantCode.get(1), new Login(plantCode, technicalCode)).serialize(os);
             Thread.sleep(delay);
-            if (is.read() != BYTE_ACK) throw new AssertionError("No ACK received");
+            if (is.read() != BYTE_ACK) throw new ElkrommException("No ACK received");
 
             status = Status.ST_LOGGED_IN;
 
@@ -213,13 +213,13 @@ public class ElkrommFacadeImpl implements ElkrommFacade
     @Override
     public void ping() throws ElkrommException
     {
-        if (status != Status.ST_LOGGED_IN) throw new AssertionError("Wrong status");
+        if (status != Status.ST_LOGGED_IN) throw new IllegalStateException("Wrong status, expected ST_LOGGED_IN but found " + status);
 
         try {
             Thread.sleep(delay);
             new Send(bcdPlantCode.get(0), bcdPlantCode.get(1)).serialize(os);
             Thread.sleep(delay);
-            if (is.read() != BYTE_SYN) throw new AssertionError("No SYN received");
+            if (is.read() != BYTE_SYN) throw new ElkrommException("No SYN received");
         } catch (IOException e) {
             logger.error("Communication error", e);
             throw new ElkrommException("Communication error", e);
@@ -271,12 +271,12 @@ public class ElkrommFacadeImpl implements ElkrommFacade
      *
      * @param command the command to send
      * @param data the full payload to frame and send
-     * @throws AssertionError if not currently logged in, or if the panel does not reply with SYN
-     * @throws ElkrommException if a communication or threading error occurs
+     * @throws IllegalStateException if not currently logged in
+     * @throws ElkrommException if a communication or threading error occurs, or if the panel does not reply with SYN
      */
-    private void sendCommand(ElkronCommand command, byte[] data) throws AssertionError, ElkrommException
+    private void sendCommand(ElkronCommand command, byte[] data) throws ElkrommException
     {
-        if (status != Status.ST_LOGGED_IN) throw new AssertionError("Wrong status");
+        if (status != Status.ST_LOGGED_IN) throw new IllegalStateException("Wrong status, expected ST_LOGGED_IN but found " + status);
 
         try {
             packetQueue.enqueuePayload(command, bcdPlantCode.get(0), bcdPlantCode.get(1), data);
@@ -285,7 +285,7 @@ public class ElkrommFacadeImpl implements ElkrommFacade
                 Thread.sleep(delay);
                 packetQueue.remove().serialize(os);
                 Thread.sleep(delay);
-                if (is.read() != BYTE_SYN) throw new AssertionError("No SYN received");
+                if (is.read() != BYTE_SYN) throw new ElkrommException("No SYN received");
 
                 ping();
             }
@@ -410,12 +410,12 @@ public class ElkrommFacadeImpl implements ElkrommFacade
      *
      * @param cmd the read command to send
      * @return the fully reassembled response payload
-     * @throws AssertionError if not currently logged in, or if the panel does not reply with SYN
-     * @throws ElkrommException if a communication or threading error occurs
+     * @throws IllegalStateException if not currently logged in
+     * @throws ElkrommException if a communication or threading error occurs, or if the panel does not reply with SYN
      */
     byte[] getData(ElkronCommand cmd) throws ElkrommException
     {
-        if (status != Status.ST_LOGGED_IN) throw new AssertionError("Wrong status");
+        if (status != Status.ST_LOGGED_IN) throw new IllegalStateException("Wrong status, expected ST_LOGGED_IN but found " + status);
 
         byte[] data = null;
 
@@ -423,7 +423,7 @@ public class ElkrommFacadeImpl implements ElkrommFacade
             Thread.sleep(delay);
             ElkrommPacket.packetFactoryAllocate(cmd, bcdPlantCode.get(0), bcdPlantCode.get(1), 0, 0, 0, null).serialize(os);
             Thread.sleep(delay);
-            if (is.read() != BYTE_SYN) throw new AssertionError("No SYN received");
+            if (is.read() != BYTE_SYN) throw new ElkrommException("No SYN received");
 
             while (data == null) {
                 data = ElkrommPacket.deserialize(is).cachePayload(cmdPayloads);
@@ -442,14 +442,14 @@ public class ElkrommFacadeImpl implements ElkrommFacade
 
     public void logout() throws ElkrommException
     {
-        if (status == Status.ST_NOT_INITIALIZED) throw new AssertionError("Wrong status");
+        if (status == Status.ST_NOT_INITIALIZED) throw new IllegalStateException("Wrong status, expected not ST_NOT_INITIALIZED");
         if (status != Status.ST_LOGGED_IN) return;
 
         try {
             Thread.sleep(delay);
             new Logout(bcdPlantCode.get(0), bcdPlantCode.get(1)).serialize(os);
             Thread.sleep(delay);
-            if (is.read() != BYTE_SYN) throw new AssertionError("No SYN received");
+            if (is.read() != BYTE_SYN) throw new ElkrommException("No SYN received");
 
             status = Status.ST_CONNECTED;
         } catch (IOException e) {

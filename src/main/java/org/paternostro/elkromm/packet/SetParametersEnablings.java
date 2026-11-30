@@ -10,8 +10,8 @@ public class SetParametersEnablings extends ElkrommPacket {
     public SetParametersEnablings(int plantCode12, int plantCode34, int totalPackets, int index, int dataLength, byte[] data) {
         super(Direction.FROM_CLIENT, plantCode12, plantCode34, totalPackets, index, dataLength, ElkronCommand.SET_PARAMETERS_ENABLINGS.getValue(), data);
 
-        assert totalPackets == 0 : "SetParametersEnablings: totalPackets: expected 0, found " + totalPackets;
-        assert index == 0 : "SetParametersEnablings: index: expected 0, found " + index;
-        assert dataLength == ParametersEnablings.PAYLOAD_SIZE && data != null && data.length == dataLength : "SetParametersEnablings: data: mismatch in data length";
+        if (totalPackets != 0) throw new IllegalArgumentException("SetParametersEnablings: totalPackets: expected 0, found " + totalPackets);
+        if (index != 0) throw new IllegalArgumentException("SetParametersEnablings: index: expected 0, found " + index);
+        if (!(dataLength == ParametersEnablings.PAYLOAD_SIZE && data != null && data.length == dataLength)) throw new IllegalArgumentException("SetParametersEnablings: data: mismatch in data length");
     }
 }

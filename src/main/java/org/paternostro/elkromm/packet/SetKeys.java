@@ -9,8 +9,8 @@ public class SetKeys extends ElkrommPacket {
     public SetKeys(int plantCode12, int plantCode34, int totalPackets, int index, int dataLength, byte[] data) {
         super(Direction.FROM_CLIENT, plantCode12, plantCode34, totalPackets, index, dataLength, ElkronCommand.SET_KEYS.getValue(), data);
 
-        assert totalPackets == 5 : "SetKeys: totalPackets: expected 5, found " + totalPackets;
-        assert index >= 0 && index <= 5 : "SetKeys: index: expected 0...5, found " + index;
-        assert dataLength > 0 && data != null && data.length == dataLength : "SetKeys: data: mismatch in data length";
+        if (totalPackets != 5) throw new IllegalArgumentException("SetKeys: totalPackets: expected 5, found " + totalPackets);
+        if (!(index >= 0 && index <= 5)) throw new IllegalArgumentException("SetKeys: index: expected 0...5, found " + index);
+        if (!(dataLength > 0 && data != null && data.length == dataLength)) throw new IllegalArgumentException("SetKeys: data: mismatch in data length");
     }
 }
