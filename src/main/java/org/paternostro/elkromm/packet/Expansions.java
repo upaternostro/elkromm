@@ -7,7 +7,7 @@ import org.paternostro.elkromm.ElkronCommand;
  */
 public class Expansions extends ElkrommPacket {
     public Expansions(int plantCode12, int plantCode34, int totalPackets, int index, int dataLength, byte[] data) {
-        super(Direction.FROM_CLIENT, plantCode12, plantCode34, totalPackets, index, dataLength, ElkronCommand.EXPANSIONS.getValue(), data);
+        super(dataLength == 0 ? Direction.FROM_CLIENT : Direction.TO_CLIENT, plantCode12, plantCode34, totalPackets, index, dataLength, ElkronCommand.EXPANSIONS.getValue(), data);
 
         if (!((totalPackets == 0 && dataLength == 0) || (totalPackets > 0 && dataLength > 0))) throw new IllegalArgumentException("Expansions: totalPackets: expected 0 or 12, found " + totalPackets);
         if (!((index == 0 && dataLength == 0) || (index >= 0 && dataLength > 0))) throw new IllegalArgumentException("Expansions: index: expected 0...12, found " + index);

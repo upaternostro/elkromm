@@ -7,7 +7,7 @@ import org.paternostro.elkromm.ElkronCommand;
  */
 public class PeripheralUnitsAddresses extends ElkrommPacket {
     public PeripheralUnitsAddresses(int plantCode12, int plantCode34, int totalPackets, int index, int dataLength, byte[] data) {
-        super(Direction.FROM_CLIENT, plantCode12, plantCode34, 0, 0, dataLength, ElkronCommand.PERIPHERAL_UNITS_ADDRESSES.getValue(), data);
+        super(dataLength == 0 ? Direction.FROM_CLIENT : Direction.TO_CLIENT, plantCode12, plantCode34, totalPackets, index, dataLength, ElkronCommand.PERIPHERAL_UNITS_ADDRESSES.getValue(), data);
 
         if (totalPackets != 0) throw new IllegalArgumentException("PeripheralunitsAddresses: totalPackets: expected 0, found " + totalPackets);
         if (index != 0) throw new IllegalArgumentException("PeripheralunitsAddresses: index: expected 0, found " + index);
