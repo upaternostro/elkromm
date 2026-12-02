@@ -44,7 +44,7 @@ Tenere presente il significato dei seguenti codici ASCII:
 0x01: SOH (start of heading)  
 0x03: ETX (end of text)  
 0x06: ACK (acknowledge)  
-0x11: DC1 (device control 1, usato come escape dello 0x03 nella comunicazione centrale → Hi-Connect nei blocchi di configurazione, non conteggiato nei checksum di blocco, né in quello di pacchetto, né nelle lunghezze dei dati, evidentemente aggiunto subito prima di sparare il pacchetto on the wire. ATTENZIONE: nella comunicazione Hi-Connect → centrale si fa escape sia di 0x03 che di 0x01, pena un NAK da parte della centrale)  
+0x11: DC1 (device control 1, che è il carattere di escape: dentro un pacchetto, tra SOH ed ETX, viene messo prima di ogni 0x03 e prima di ogni 0x11 (che quindi si raddoppia) in entrambe le direzioni, e anche prima di ogni 0x01 nei pacchetti Hi-Connect → centrale, mentre nei pacchetti centrale → Hi-Connect lo 0x01 viaggia così com'è; non viene conteggiato nei checksum di blocco, né in quello di pacchetto, né nelle lunghezze dei dati, evidentemente aggiunto subito prima di sparare il pacchetto on the wire. ATTENZIONE: nella comunicazione Hi-Connect → centrale si fa escape sia di 0x03 che di 0x01, pena un NAK da parte della centrale)
 0x15: NAK (negative acknowledge)  
 0x16: SYN (synchronous idle)
 

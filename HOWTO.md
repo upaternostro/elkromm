@@ -12,7 +12,9 @@ everything a change touches is to look at the commit that added it).
 1.  Create the DTO
 1.  Create the serializer, and register it in `ElkrommFactory` (`getXxxSerializer()`),
     so that the facade and the emulator can find it
-1.  Define the packet in `packet/` and update `ElkronCommand` with the right class
+1.  Define the packet in `packet/` and update `ElkronCommand` with the right class; pick its `Direction` as
+    described in the Javadoc of `ElkrommPacket` (a read depends on the presence of data, a write, an action
+    or a session command is always sent by the client)
 1.  Implement the API into `ElkrommFacadeImpl`
 1.  Eventually modify `Model`, if the emulator has to keep the new data
 1.  Teach the emulator about the command, in `ClientConnection.run()`:

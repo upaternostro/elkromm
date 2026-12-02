@@ -26,6 +26,18 @@ import org.slf4j.LoggerFactory;
  * do not repeat this in their Javadoc. A packet built from received data, through {@link #deserialize(InputStream)}
  * or {@link #packetFactoryAllocate}, reports the refusal as an {@link ElkrommException} that has it as its cause.
  * <p>
+ * <b>Escaping and direction.</b> The bytes between the opening SOH and the closing ETX of a packet are escaped
+ * by putting a DC1 before them: always for ETX and for DC1 itself (which is therefore doubled), for SOH only in
+ * the packets that go from the client to the panel. The escapes are added when the packet is written and removed
+ * when it is read, and they are not counted in checksums and lengths. This is what the {@link Direction} given to
+ * the constructor decides (see {@link #escapeInnerArray()}), so every packet class has to pick the right one:
+ * <ul>
+ * <li>a command that reads data has a request without data, which goes to the panel, and a reply with the data,
+ * which comes back to the client: {@code dataLength == 0 ? Direction.FROM_CLIENT : Direction.TO_CLIENT};</li>
+ * <li>a command that writes data, performs an action or controls the session is always sent by the client:
+ * {@code Direction.FROM_CLIENT} (the panel answers with a single ACK or SYN byte, not with a packet).</li>
+ * </ul>
+ * <p>
  * Copyright Ugo Paternostro 2017-2026. Licensed under the EUPL-1.2 or later.
  */
 public class ElkrommPacket {

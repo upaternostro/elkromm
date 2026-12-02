@@ -44,7 +44,7 @@ Keep in mind the meaning of the following ASCII codes:
 0x01: SOH (start of heading)  
 0x03: ETX (end of text)  
 0x06: ACK (acknowledge)  
-0x11: DC1 (device control 1, used to escape 0x03 in panel → Hi-Connect communication within configuration blocks; not counted in block checksums, packet checksums, or data lengths — evidently added right before shooting the packet out on the wire. WARNING: in Hi-Connect → panel communication, both 0x03 and 0x01 must be escaped, or the panel replies with NAK)  
+0x11: DC1 (device control 1, the escape character: inside a packet, between SOH and ETX, it is put before every 0x03 and before every 0x11 (which is therefore doubled) in both directions, and also before every 0x01 in Hi-Connect → panel packets, while in panel → Hi-Connect packets 0x01 is sent as it is; not counted in block checksums, packet checksums, or data lengths — evidently added right before shooting the packet out on the wire. WARNING: in Hi-Connect → panel communication, both 0x03 and 0x01 must be escaped, or the panel replies with NAK)
 0x15: NAK (negative acknowledge)  
 0x16: SYN (synchronous idle)
 
