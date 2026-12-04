@@ -4,6 +4,7 @@ import static org.junit.Assert.assertArrayEquals;
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertNotNull;
 import static org.junit.Assert.assertTrue;
+import static org.junit.Assert.fail;
 
 import java.io.IOException;
 import java.util.Iterator;
@@ -81,7 +82,7 @@ public class ElkrommFacadeFunctionalTest {
         } catch (ElkrommException e) {
             // TODO Auto-generated catch block
             e.printStackTrace();
-            assertTrue(false);
+            fail("Facade set delay error");
         }
         
         assertEquals(facade.getStatus(), Status.ST_DISCONNECTED);
@@ -91,7 +92,7 @@ public class ElkrommFacadeFunctionalTest {
         } catch (Exception e) {
             // TODO Auto-generated catch block
             e.printStackTrace();
-            assertTrue(false);
+            fail("Facade connect options error");
         }
         
         assertEquals(facade.getStatus(), Status.ST_CONNECTED);
@@ -101,7 +102,7 @@ public class ElkrommFacadeFunctionalTest {
         } catch (Exception e) {
             // TODO Auto-generated catch block
             e.printStackTrace();
-            assertTrue(false);
+            fail("Facade login error");
         }
 
         assertEquals(facade.getStatus(), Status.ST_LOGGED_IN);
@@ -111,7 +112,7 @@ public class ElkrommFacadeFunctionalTest {
         } catch (Exception e) {
             // TODO Auto-generated catch block
             e.printStackTrace();
-            assertTrue(false);
+            fail("Facade get peripheral units error");
         }
 
         assertNotNull(pu);
@@ -124,7 +125,7 @@ public class ElkrommFacadeFunctionalTest {
         } catch (Exception e) {
             // TODO Auto-generated catch block
             e.printStackTrace();
-            assertTrue(false);
+            fail("Facade ping error");
         }
     }
 
@@ -139,7 +140,7 @@ public class ElkrommFacadeFunctionalTest {
         } catch (Exception e) {
             // TODO Auto-generated catch block
             e.printStackTrace();
-            assertTrue(false);
+            fail("Facade get areas and partitions error");
         }
     }
 
@@ -158,7 +159,7 @@ public class ElkrommFacadeFunctionalTest {
         } catch (Exception e) {
             // TODO Auto-generated catch block
             e.printStackTrace();
-            assertTrue(false);
+            fail("Facade set system status error");
         }
     }
 
@@ -190,7 +191,7 @@ public class ElkrommFacadeFunctionalTest {
         } catch (Exception e) {
             // TODO Auto-generated catch block
             e.printStackTrace();
-            assertTrue(false);
+            fail("Facade arm/disarm partition error");
         }
     }
 
@@ -1111,7 +1112,7 @@ public class ElkrommFacadeFunctionalTest {
         } catch (Exception e) {
             // TODO Auto-generated catch block
             e.printStackTrace();
-            assertTrue(false);
+            fail("Facade logout error");
         }
         
         assertEquals(facade.getStatus(), Status.ST_CONNECTED);
@@ -1121,7 +1122,7 @@ public class ElkrommFacadeFunctionalTest {
         } catch (Exception e) {
             // TODO Auto-generated catch block
             e.printStackTrace();
-            assertTrue(false);
+            fail("Facade disconnect error");
         }
 
         assertEquals(facade.getStatus(), Status.ST_DISCONNECTED);

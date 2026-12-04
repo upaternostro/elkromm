@@ -3,6 +3,7 @@ package org.paternostro.elkromm;
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertNotNull;
 import static org.junit.Assert.assertTrue;
+import static org.junit.Assert.fail;
 
 import java.io.IOException;
 import java.net.UnknownHostException;
@@ -48,13 +49,13 @@ public class ElkrommFacadeTest {
     public void testFacade() throws UnknownHostException, IOException {
         try {
             facade.ping();
-            assertTrue(false);
+            fail("Should not ping, as it isn't connected");
         } catch (IllegalStateException e) {
             // Wrong status (not connected)
         } catch (ElkrommException e) {
             // TODO Auto-generated catch block
             e.printStackTrace();
-            assertTrue(false);
+            fail("Facade ping error");
         }
 
         try {
@@ -62,18 +63,18 @@ public class ElkrommFacadeTest {
         } catch (Exception e) {
             // TODO Auto-generated catch block
             e.printStackTrace();
-            assertTrue(false);
+            fail("Facade connect error");
         }
 
         try {
             facade.ping();
-            assertTrue(false);
+            fail("Should not ping, as it isn't logged in");
         } catch (IllegalStateException e) {
             // Wrong status (not logged in)
         } catch (ElkrommException e) {
             // TODO Auto-generated catch block
             e.printStackTrace();
-            assertTrue(false);
+            fail("Facade ping error");
         }
 
         try {
@@ -81,7 +82,7 @@ public class ElkrommFacadeTest {
         } catch (Exception e) {
             // TODO Auto-generated catch block
             e.printStackTrace();
-            assertTrue(false);
+            fail("Facade login error");
         }
 
         try {
@@ -89,7 +90,7 @@ public class ElkrommFacadeTest {
         } catch (Exception e) {
             // TODO Auto-generated catch block
             e.printStackTrace();
-            assertTrue(false);
+            fail("Facade logout error");
         }
 
         try {
@@ -97,7 +98,7 @@ public class ElkrommFacadeTest {
         } catch (Exception e) {
             // TODO Auto-generated catch block
             e.printStackTrace();
-            assertTrue(false);
+            fail("Facade disconnect error");
         }
     }
 
@@ -105,13 +106,13 @@ public class ElkrommFacadeTest {
     public void testStatus() throws UnknownHostException, IOException {
         try {
             facade.getSystemStatus();
-            assertTrue(false);
+            fail("Should not retrieve system status, as it isn't connected");
         } catch (IllegalStateException e) {
             // Wrong status (not connected)
         } catch (ElkrommException e) {
             // TODO Auto-generated catch block
             e.printStackTrace();
-            assertTrue(false);
+            fail("Facade system status error");
         }
 
         try {
@@ -119,18 +120,18 @@ public class ElkrommFacadeTest {
         } catch (Exception e) {
             // TODO Auto-generated catch block
             e.printStackTrace();
-            assertTrue(false);
+            fail("Facade connect error");
         }
 
         try {
             facade.getSystemStatus();
-            assertTrue(false);
+            fail("Should not retrieve system status, as it isn't logged in");
         } catch (IllegalStateException e) {
             // Wrong status (not logged in)
         } catch (ElkrommException e) {
             // TODO Auto-generated catch block
             e.printStackTrace();
-            assertTrue(false);
+            fail("Facade system status error");
         }
 
         try {
@@ -138,7 +139,7 @@ public class ElkrommFacadeTest {
         } catch (Exception e) {
             // TODO Auto-generated catch block
             e.printStackTrace();
-            assertTrue(false);
+            fail("Facade login error");
         }
 
         try {
@@ -146,7 +147,7 @@ public class ElkrommFacadeTest {
         } catch (Exception e) {
             // TODO Auto-generated catch block
             e.printStackTrace();
-            assertTrue(false);
+            fail("Facade system status error");
         }
 
         try {
@@ -154,18 +155,18 @@ public class ElkrommFacadeTest {
         } catch (Exception e) {
             // TODO Auto-generated catch block
             e.printStackTrace();
-            assertTrue(false);
+            fail("Facade logout error");
         }
 
         try {
             facade.getSystemStatus();
-            assertTrue(false);
+            fail("Should not retrieve system status, as it isn't logged in");
         } catch (IllegalStateException e) {
             // Wrong status (not logged in)
         } catch (ElkrommException e) {
             // TODO Auto-generated catch block
             e.printStackTrace();
-            assertTrue(false);
+            fail("Facade system status error");
         }
 
         try {
@@ -173,18 +174,18 @@ public class ElkrommFacadeTest {
         } catch (Exception e) {
             // TODO Auto-generated catch block
             e.printStackTrace();
-            assertTrue(false);
+            fail("Facade disconnect error");
         }
 
         try {
             facade.getSystemStatus();
-            assertTrue(false);
+            fail("Should not retrieve system status, as it isn't connected");
         } catch (IllegalStateException e) {
             // Wrong status (not connected)
         } catch (ElkrommException e) {
             // TODO Auto-generated catch block
             e.printStackTrace();
-            assertTrue(false);
+            fail("Facade system status error");
         }
     }
 
@@ -196,7 +197,7 @@ public class ElkrommFacadeTest {
         } catch (Exception e) {
             // TODO Auto-generated catch block
             e.printStackTrace();
-            assertTrue(false);
+            fail("Facade connect error");
         }
 
         try {
@@ -204,7 +205,7 @@ public class ElkrommFacadeTest {
         } catch (Exception e) {
             // TODO Auto-generated catch block
             e.printStackTrace();
-            assertTrue(false);
+            fail("Facade login error");
         }
 
         try {
@@ -212,7 +213,7 @@ public class ElkrommFacadeTest {
         } catch (Exception e) {
             // TODO Auto-generated catch block
             e.printStackTrace();
-            assertTrue(false);
+            fail("Facade ping error");
         }
 
         try {
@@ -220,7 +221,7 @@ public class ElkrommFacadeTest {
         } catch (Exception e) {
             // TODO Auto-generated catch block
             e.printStackTrace();
-            assertTrue(false);
+            fail("Facade logout error");
         }
 
         try {
@@ -228,7 +229,7 @@ public class ElkrommFacadeTest {
         } catch (Exception e) {
             // TODO Auto-generated catch block
             e.printStackTrace();
-            assertTrue(false);
+            fail("Facade disconnect error");
         }
     }
 

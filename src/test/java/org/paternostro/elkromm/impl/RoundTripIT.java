@@ -3,6 +3,7 @@ package org.paternostro.elkromm.impl;
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertNotNull;
 import static org.junit.Assert.assertTrue;
+import static org.junit.Assert.fail;
 
 import java.io.IOException;
 import java.net.InetAddress;
@@ -60,7 +61,7 @@ public class RoundTripIT {
             } catch (Exception e) {
                 // TODO Auto-generated catch block
                 e.printStackTrace();
-                assertTrue(false);
+                fail("Facade connect error");
             }
             
             try {
@@ -69,7 +70,7 @@ public class RoundTripIT {
             } catch (Exception e) {
                 // TODO Auto-generated catch block
                 e.printStackTrace();
-                assertTrue(false);
+                fail("Facade login error");
             }
             
             try {
@@ -77,7 +78,7 @@ public class RoundTripIT {
             } catch (Exception e) {
                 // TODO Auto-generated catch block
                 e.printStackTrace();
-                assertTrue(false);
+                fail("Facade get checksum error");
             }
         }
     }
@@ -317,7 +318,7 @@ public class RoundTripIT {
             } catch (Exception e) {
                 // TODO Auto-generated catch block
                 e.printStackTrace();
-                assertTrue(false);
+                fail("Facade close error");
             }
         }
     }
