@@ -35,7 +35,7 @@ import org.paternostro.mock.ipc.Endpoint;
  * An instance is obtained through {@link ElkrommFactory}, never implemented
  * directly by client code.
  * <p>
- * Typical lifecycle: {@link #init(InetAddress, int, int)} (or the
+ * Typical lifecycle: {@link #init(InetAddress, int, int, int)} (or the
  * {@link #init(Endpoint, int)} variant used for testing against
  * {@code elkromm}'s own emulator), {@link #connect()},
  * {@link #login(int, int)}, then any number of read/write operations,
@@ -56,7 +56,17 @@ public interface ElkrommFacade extends AutoCloseable
         /** Connected, but {@link #login(int, int)} has not completed yet. */
         ST_CONNECTED,
         /** Connected and logged in; read/write operations are allowed. */
-        ST_LOGGED_IN
+        ST_LOGGED_IN,
+        /**
+         * Timeout occurred, connection invalidated, discard this one and
+         * open a new one.
+         * <p>
+         * In this state, {@link #close()} will not try to logout, but simply
+         * closes the {@link Endpoint}.
+         *
+         * @since 0.6
+         */
+        ST_TIMED_OUT
     }
 
     /** Number of areas supported by the panel. */
@@ -289,11 +299,12 @@ public interface ElkrommFacade extends AutoCloseable
      * @param inetAddr address of the panel's LAN expansion board
      * @param port TCP port the panel is listening on (protocol default: 8030)
      * @param plantCode installer/plant identification code, used later at {@link #login(int, int)} time
+     * @param connectionTimeout the connection timeout, in milliseconds ({@value Endpoint#INFINITE_TIMEOUT} means no timeout)
      * @throws IOException if the underlying endpoint cannot be prepared
      * @throws IllegalStateException if already initialized
      * @since 0.1
      */
-    void init(InetAddress inetAddr, int port, int plantCode) throws IOException;
+    void init(InetAddress inetAddr, int port, int plantCode, int connectionTimeout) throws IOException;
 
     /**
      * Initializes this facade around an already-built {@link Endpoint}.
@@ -839,4 +850,57 @@ public interface ElkrommFacade extends AutoCloseable
      * @since 0.6
      */
     void setKeypads(Keypad[] keypads) throws ElkrommException;
+
+    /**
+     * Enable/disable read timeout with the specified timeout, in milliseconds.
+     * See {@link Endpoint#setReadTimeout(int)} .
+     *
+     * @param millis the specified timeout, in milliseconds.
+     * @exception ElkrommException if there is an error
+     * in the underlying protocol, such as a TCP error.
+     * @since 0.6
+     * @see #getReadTimeout()
+     * @see Endpoint#setReadTimeout(int)
+     */
+    void setReadTimeout(int millis) throws ElkrommException;
+
+    /**
+     * Returns setting for read timeout.
+     * See {@link Endpoint#getReadTimeout()} .
+     *
+     * @return the setting for read timeout
+     * @exception ElkrommException if there is an error
+     * in the underlying protocol, such as a TCP error.
+     * @since 0.6
+     * @see #setReadTimeout(int)
+     * @see Endpoint#getReadTimeout()
+     */
+    int getReadTimeout() throws ElkrommException;
+
+    /**
+     * Enable/disable keep alive.
+     * See {@link Endpoint#setKeepAlive(boolean)} .
+     *
+     * @param on  whether or not to have socket keep alive turned on.
+     * @exception ElkrommException if there is an error
+     * in the underlying protocol, such as a TCP error.
+     * @since 0.6
+     * @see #getKeepAlive()
+     * @see Endpoint#setKeepAlive(boolean)
+     */
+    void setKeepAlive(boolean on) throws ElkrommException;
+
+    /**
+     * Tests if keep alive is enabled.
+     * See {@link Endpoint#getKeepAlive()} .
+     *
+     * @return a {@code boolean} indicating whether or not
+     *         keep alive is enabled.
+     * @exception ElkrommException if there is an error
+     * in the underlying protocol, such as a TCP error.
+     * @since 0.6
+     * @see #setKeepAlive(boolean)
+     * @see Endpoint#getKeepAlive()
+     */
+    boolean getKeepAlive() throws ElkrommException;
 }

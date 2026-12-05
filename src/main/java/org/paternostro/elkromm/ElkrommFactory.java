@@ -290,9 +290,26 @@ public class ElkrommFactory {
      */
     public ElkrommFacade getElkrommFacade(InetAddress inetAddr, int port, int plantCode) throws IOException
     {
+        return getElkrommFacade(inetAddr, port, plantCode, Endpoint.INFINITE_TIMEOUT);
+    }
+
+    /**
+     * Creates and initializes an {@link ElkrommFacade} connected to a real
+     * panel over TCP/IP with a given connection timeout.
+     *
+     * @param inetAddr address of the panel's LAN expansion board
+     * @param port TCP port the panel is listening on
+     * @param plantCode installer/plant identification code
+     * @param connectionTimeout the connection timeout, in milliseconds ({@value Endpoint#INFINITE_TIMEOUT} means no timeout)
+     * @return the initialized facade, not yet connected (see {@link ElkrommFacade#connect()})
+     * @throws IOException if the facade cannot be initialized
+     * @since 0.6
+     */
+    public ElkrommFacade getElkrommFacade(InetAddress inetAddr, int port, int plantCode, int connectionTimeout) throws IOException
+    {
         ElkrommFacade retval = allocateElkrommFacade();
 
-        retval.init(inetAddr, port, plantCode);
+        retval.init(inetAddr, port, plantCode, connectionTimeout);
 
         return retval;
     }

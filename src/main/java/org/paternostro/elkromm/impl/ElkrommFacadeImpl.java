@@ -4,6 +4,8 @@ import java.io.IOException;
 import java.io.InputStream;
 import java.io.OutputStream;
 import java.net.InetAddress;
+import java.net.SocketException;
+import java.net.SocketTimeoutException;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
@@ -95,11 +97,11 @@ public class ElkrommFacadeImpl implements ElkrommFacade
     }
     
     @Override
-    public void init(InetAddress inetAddr, int port, int plantCode) throws IOException
+    public void init(InetAddress inetAddr, int port, int plantCode, int connectionTimeout) throws IOException
     {
         if (status != Status.ST_NOT_INITIALIZED) throw new IllegalStateException("Wrong status, expected ST_NOT_INITIALIZED but found " + status);
         
-        this.endpoint = EndpointFactory.getFactory().getSocketEndpoint(inetAddr, port);
+        this.endpoint = EndpointFactory.getFactory().getSocketEndpoint(inetAddr, port, connectionTimeout);
         this.status = Status.ST_DISCONNECTED;
         this.bcdPlantCode = ElkrommUtils.bcd(plantCode, 4);
     }
@@ -201,6 +203,10 @@ public class ElkrommFacadeImpl implements ElkrommFacade
             status = Status.ST_LOGGED_IN;
 
             ping();
+        } catch (SocketTimeoutException e) {
+            logger.error("Timeout error", e);
+            status = Status.ST_TIMED_OUT;
+            throw new ElkrommException("Timeout error", e);
         } catch (IOException e) {
             logger.error("Communication error", e);
             throw new ElkrommException("Communication error", e);
@@ -220,6 +226,10 @@ public class ElkrommFacadeImpl implements ElkrommFacade
             new Send(bcdPlantCode.get(0), bcdPlantCode.get(1)).serialize(os);
             Thread.sleep(delay);
             if (is.read() != BYTE_SYN) throw new ElkrommException("No SYN received");
+        } catch (SocketTimeoutException e) {
+            logger.error("Timeout error", e);
+            status = Status.ST_TIMED_OUT;
+            throw new ElkrommException("Timeout error", e);
         } catch (IOException e) {
             logger.error("Communication error", e);
             throw new ElkrommException("Communication error", e);
@@ -289,6 +299,10 @@ public class ElkrommFacadeImpl implements ElkrommFacade
 
                 ping();
             }
+        } catch (SocketTimeoutException e) {
+            logger.error("Timeout error", e);
+            status = Status.ST_TIMED_OUT;
+            throw new ElkrommException("Timeout error", e);
         } catch (IOException e) {
             logger.error("Communication error", e);
             throw new ElkrommException("Communication error", e);
@@ -429,6 +443,10 @@ public class ElkrommFacadeImpl implements ElkrommFacade
                 data = ElkrommPacket.deserialize(is).cachePayload(cmdPayloads);
                 ping();
             }
+        } catch (SocketTimeoutException e) {
+            logger.error("Timeout error", e);
+            status = Status.ST_TIMED_OUT;
+            throw new ElkrommException("Timeout error", e);
         } catch (IOException e) {
             logger.error("Communication error", e);
             throw new ElkrommException("Communication error", e);
@@ -452,6 +470,10 @@ public class ElkrommFacadeImpl implements ElkrommFacade
             if (is.read() != BYTE_SYN) throw new ElkrommException("No SYN received");
 
             status = Status.ST_CONNECTED;
+        } catch (SocketTimeoutException e) {
+            logger.error("Timeout error", e);
+            status = Status.ST_TIMED_OUT;
+            throw new ElkrommException("Timeout error", e);
         } catch (IOException e) {
             logger.error("Communication error", e);
             throw new ElkrommException("Communication error", e);
@@ -645,5 +667,45 @@ public class ElkrommFacadeImpl implements ElkrommFacade
     public void setKeypads(Keypad[] keypads) throws ElkrommException
     {
         sendCommand(ElkronCommand.SET_KEYPADS, ElkrommFactory.getFactory().getKeypadsSerializer().serialize(keypads));
+    }
+
+    @Override
+    public void setReadTimeout(int millis) throws ElkrommException
+    {
+        try {
+            endpoint.setReadTimeout(millis);
+        } catch (SocketException e) {
+            throw new ElkrommException("Error setting read timeout", e);
+        }
+    }
+
+    @Override
+    public int getReadTimeout() throws ElkrommException
+    {
+        try {
+            return endpoint.getReadTimeout();
+        } catch (SocketException e) {
+            throw new ElkrommException("Error getting read timeout", e);
+        }
+    }
+
+    @Override
+    public void setKeepAlive(boolean on) throws ElkrommException
+    {
+        try {
+            endpoint.setKeepAlive(on);
+        } catch (SocketException e) {
+            throw new ElkrommException("Error setting keep alive", e);
+        }
+    }
+
+    @Override
+    public boolean getKeepAlive() throws ElkrommException
+    {
+        try {
+            return endpoint.getKeepAlive();
+        } catch (SocketException e) {
+            throw new ElkrommException("Error getting keep alive", e);
+        }
     }
 }

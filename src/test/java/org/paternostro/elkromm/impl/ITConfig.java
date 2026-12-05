@@ -4,6 +4,7 @@ import java.io.IOException;
 import java.io.InputStream;
 import java.util.Properties;
 
+import org.paternostro.mock.ipc.Endpoint;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -18,6 +19,9 @@ public class ITConfig {
     public static final String PORT         = "org.paternostro.elkromm.impl.IT.port";
     public static final String PLANT_CODE   = "org.paternostro.elkromm.impl.IT.plantCode";
     public static final String TECH_PIN     = "org.paternostro.elkromm.impl.IT.technicalPin";
+    public static final String CONN_TIMEOUT = "org.paternostro.elkromm.impl.IT.connectionTimeout";
+    public static final String READ_TIMEOUT = "org.paternostro.elkromm.impl.IT.readTimeout";
+    public static final String KEEP_ALIVE   = "org.paternostro.elkromm.impl.IT.keepAlive";
 
     protected static ITConfig instance      = null;
 
@@ -95,5 +99,17 @@ public class ITConfig {
 
     public int getTechnicalPin() {
         return Integer.parseInt(properties.getProperty(TECH_PIN));
+    }
+
+    public int getConnectionTimeout() {
+        return Integer.parseInt(properties.getProperty(CONN_TIMEOUT, Integer.toString(Endpoint.INFINITE_TIMEOUT)));
+    }
+
+    public int getReadTimeout() {
+        return Integer.parseInt(properties.getProperty(READ_TIMEOUT, Integer.toString(Endpoint.INFINITE_TIMEOUT)));
+    }
+
+    public boolean getKeepAlive() {
+        return "true".equalsIgnoreCase(properties.getProperty(KEEP_ALIVE));
     }
 }

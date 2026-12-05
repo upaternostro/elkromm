@@ -50,10 +50,21 @@ public class RoundTripIT {
 
             assertNotNull(factory);
 
-            facade = (ElkrommFacadeImpl)factory.getElkrommFacade(InetAddress.getByName(config.getHost()), config.getPort(), config.getPlantCode());
+            facade = (ElkrommFacadeImpl)factory.getElkrommFacade(InetAddress.getByName(config.getHost()), config.getPort(), config.getPlantCode(), config.getConnectionTimeout());
 
             assertNotNull(facade);
             assertEquals(facade.getStatus(), Status.ST_DISCONNECTED);
+
+            try {
+                facade.setReadTimeout(config.getReadTimeout());
+                assertEquals("read timeout:", config.getReadTimeout(), facade.getReadTimeout());
+                facade.setKeepAlive(config.getKeepAlive());
+                assertEquals("keep alive:", config.getKeepAlive(), facade.getKeepAlive());
+            } catch (ElkrommException e) {
+                // TODO Auto-generated catch block
+                e.printStackTrace();
+                fail("Facade set options error");
+            }
 
             try {
                 facade.connect();
