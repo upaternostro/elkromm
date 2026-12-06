@@ -39,7 +39,7 @@ public class RoundTripIT {
     private static Checksums            checksums;
 
     @BeforeClass
-    public static void initTests() throws IOException
+    public static void initTests() throws Exception
     {
         config = ITConfig.getInstance();
 
@@ -55,42 +55,18 @@ public class RoundTripIT {
             assertNotNull(facade);
             assertEquals(facade.getStatus(), Status.ST_DISCONNECTED);
 
-            try {
-                facade.setReadTimeout(config.getReadTimeout());
-                assertEquals("read timeout:", config.getReadTimeout(), facade.getReadTimeout());
-                facade.setKeepAlive(config.getKeepAlive());
-                assertEquals("keep alive:", config.getKeepAlive(), facade.getKeepAlive());
-            } catch (ElkrommException e) {
-                // TODO Auto-generated catch block
-                e.printStackTrace();
-                fail("Facade set options error");
-            }
+            facade.setReadTimeout(config.getReadTimeout());
+            assertEquals("read timeout:", config.getReadTimeout(), facade.getReadTimeout());
+            facade.setKeepAlive(config.getKeepAlive());
+            assertEquals("keep alive:", config.getKeepAlive(), facade.getKeepAlive());
 
-            try {
-                facade.connect();
-                assertEquals(facade.getStatus(), Status.ST_CONNECTED);
-            } catch (Exception e) {
-                // TODO Auto-generated catch block
-                e.printStackTrace();
-                fail("Facade connect error");
-            }
+            facade.connect();
+            assertEquals(facade.getStatus(), Status.ST_CONNECTED);
             
-            try {
-                facade.login(config.getPlantCode(), config.getTechnicalPin());
-                assertEquals(facade.getStatus(), Status.ST_LOGGED_IN);
-            } catch (Exception e) {
-                // TODO Auto-generated catch block
-                e.printStackTrace();
-                fail("Facade login error");
-            }
+            facade.login(config.getPlantCode(), config.getTechnicalPin());
+            assertEquals(facade.getStatus(), Status.ST_LOGGED_IN);
             
-            try {
-                checksums = facade.getChecksums();
-            } catch (Exception e) {
-                // TODO Auto-generated catch block
-                e.printStackTrace();
-                fail("Facade get checksum error");
-            }
+            checksums = facade.getChecksums();
         }
     }
 
@@ -321,16 +297,10 @@ public class RoundTripIT {
     }
 
     @AfterClass
-    public static void shutdownTests() throws UnknownHostException
+    public static void shutdownTests() throws Exception
     {
         if (facade != null) {
-            try {
-                facade.close();
-            } catch (Exception e) {
-                // TODO Auto-generated catch block
-                e.printStackTrace();
-                fail("Facade close error");
-            }
+            facade.close();
         }
     }
 }

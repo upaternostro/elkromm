@@ -4,9 +4,7 @@ import static org.junit.Assert.assertArrayEquals;
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertNotNull;
 import static org.junit.Assert.assertTrue;
-import static org.junit.Assert.fail;
 
-import java.io.IOException;
 import java.util.Iterator;
 import java.util.List;
 import java.util.Map;
@@ -61,7 +59,7 @@ public class ElkrommFacadeFunctionalTest {
     private static PeripheralUnits  pu;
 
     @BeforeClass
-    public static void initTests() throws IOException
+    public static void initTests() throws Exception
     {
         Channel c2s = new Channel();
         Channel s2c = new Channel();
@@ -77,122 +75,74 @@ public class ElkrommFacadeFunctionalTest {
 
         assertNotNull(facade);
 
-        try {
-            facade.setDelay(0);
-        } catch (ElkrommException e) {
-            // TODO Auto-generated catch block
-            e.printStackTrace();
-            fail("Facade set delay error");
-        }
+        facade.setDelay(0);
         
         assertEquals(facade.getStatus(), Status.ST_DISCONNECTED);
 
-        try {
-            facade.connect();
-        } catch (Exception e) {
-            // TODO Auto-generated catch block
-            e.printStackTrace();
-            fail("Facade connect options error");
-        }
+        facade.connect();
         
         assertEquals(facade.getStatus(), Status.ST_CONNECTED);
 
-        try {
-            facade.login(Config.getInstance().getPlantCode(), Config.getInstance().getTechnicalCode());
-        } catch (Exception e) {
-            // TODO Auto-generated catch block
-            e.printStackTrace();
-            fail("Facade login error");
-        }
+        facade.login(Config.getInstance().getPlantCode(), Config.getInstance().getTechnicalCode());
 
         assertEquals(facade.getStatus(), Status.ST_LOGGED_IN);
 
-        try {
-            pu = facade.getPeripheralUnitsAddresses();
-        } catch (Exception e) {
-            // TODO Auto-generated catch block
-            e.printStackTrace();
-            fail("Facade get peripheral units error");
-        }
+        pu = facade.getPeripheralUnitsAddresses();
 
         assertNotNull(pu);
     }
 
     @Test
-    public void testPing() {
-        try {
-            facade.ping();
-        } catch (Exception e) {
-            // TODO Auto-generated catch block
-            e.printStackTrace();
-            fail("Facade ping error");
-        }
+    public void testPing() throws Exception {
+        facade.ping();
     }
 
     @Test
-    public void testAreasAndPartitions() {
-        try {
-            AreasAndPartitions areasPartitions = facade.getAreasAndPartitions();
-            
-            assertNotNull(areasPartitions);
-            assertTrue(areasPartitions.getAreaNum() >= 0 && areasPartitions.getAreaNum() <= ElkrommFacade.MAX_AREAS);
-            assertTrue(areasPartitions.getPartitionNum() >= 0 && areasPartitions.getPartitionNum() <= ElkrommFacade.MAX_PARTITIONS);
-        } catch (Exception e) {
-            // TODO Auto-generated catch block
-            e.printStackTrace();
-            fail("Facade get areas and partitions error");
-        }
+    public void testAreasAndPartitions() throws Exception {
+        AreasAndPartitions areasPartitions = facade.getAreasAndPartitions();
+
+        assertNotNull(areasPartitions);
+        assertTrue(areasPartitions.getAreaNum() >= 0 && areasPartitions.getAreaNum() <= ElkrommFacade.MAX_AREAS);
+        assertTrue(areasPartitions.getPartitionNum() >= 0 && areasPartitions.getPartitionNum() <= ElkrommFacade.MAX_PARTITIONS);
     }
 
     @Test
-    public void testSystemStatus() {
-        try {
-            SystemStatus    systemStatus = facade.getSystemStatus();
+    public void testSystemStatus() throws Exception {
+        SystemStatus    systemStatus = facade.getSystemStatus();
 
-            assertNotNull(systemStatus);
-            assertNotNull(systemStatus.getActivePartitions());
-            assertTrue(systemStatus.getActivePartitions().length == 8);
+        assertNotNull(systemStatus);
+        assertNotNull(systemStatus.getActivePartitions());
+        assertTrue(systemStatus.getActivePartitions().length == 8);
         
-            for (int i = 0; i < 8; i++) {
-                assertTrue(!systemStatus.getActivePartitions()[i]);
-            };
-        } catch (Exception e) {
-            // TODO Auto-generated catch block
-            e.printStackTrace();
-            fail("Facade set system status error");
-        }
+        for (int i = 0; i < 8; i++) {
+            assertTrue(!systemStatus.getActivePartitions()[i]);
+        };
     }
 
     @Test
-    public void testArmDisarmPartition() {
-        try {
-            facade.armDisarmPartition(ElkrommFacade.Partition.P_ONE, true);
+    public void testArmDisarmPartition() throws Exception {
+        facade.armDisarmPartition(ElkrommFacade.Partition.P_ONE, true);
 
-            SystemStatus    systemStatus = facade.getSystemStatus();
+        SystemStatus    systemStatus = facade.getSystemStatus();
 
-            assertNotNull(systemStatus);
-            assertNotNull(systemStatus.getActivePartitions());
-            assertTrue(systemStatus.getActivePartitions().length == 8);
+        assertNotNull(systemStatus);
+        assertNotNull(systemStatus.getActivePartitions());
+        assertTrue(systemStatus.getActivePartitions().length == 8);
         
-            for (int i = 0; i < 8; i++) {
-                assertTrue(i == 0 ? systemStatus.getActivePartitions()[i] : !systemStatus.getActivePartitions()[i]);
-            };
+        for (int i = 0; i < 8; i++) {
+            assertTrue(i == 0 ? systemStatus.getActivePartitions()[i] : !systemStatus.getActivePartitions()[i]);
+        };
 
-            facade.armDisarmPartition(ElkrommFacade.Partition.P_ONE, false);
-            systemStatus = facade.getSystemStatus();
+        facade.armDisarmPartition(ElkrommFacade.Partition.P_ONE, false);
+        systemStatus = facade.getSystemStatus();
 
-            assertNotNull(systemStatus);
-            assertNotNull(systemStatus.getActivePartitions());
-            assertTrue(systemStatus.getActivePartitions().length == 8);
+        assertNotNull(systemStatus);
+        assertNotNull(systemStatus.getActivePartitions());
+        assertTrue(systemStatus.getActivePartitions().length == 8);
         
-            for (int i = 0; i < 8; i++) {
-                assertTrue(!systemStatus.getActivePartitions()[i]);
-            };
-        } catch (Exception e) {
-            // TODO Auto-generated catch block
-            e.printStackTrace();
-            fail("Facade arm/disarm partition error");
-        }
+        for (int i = 0; i < 8; i++) {
+            assertTrue(!systemStatus.getActivePartitions()[i]);
+        };
     }
 
     @Test
@@ -1103,27 +1053,15 @@ public class ElkrommFacadeFunctionalTest {
     }
 
     @AfterClass
-    public static void shutdownTests()
+    public static void shutdownTests() throws Exception
     {
         assertEquals(facade.getStatus(), Status.ST_LOGGED_IN);
 
-        try {
-            facade.logout();
-        } catch (Exception e) {
-            // TODO Auto-generated catch block
-            e.printStackTrace();
-            fail("Facade logout error");
-        }
+        facade.logout();
         
         assertEquals(facade.getStatus(), Status.ST_CONNECTED);
 
-        try {
-            facade.disconnect();
-        } catch (Exception e) {
-            // TODO Auto-generated catch block
-            e.printStackTrace();
-            fail("Facade disconnect error");
-        }
+        facade.disconnect();
 
         assertEquals(facade.getStatus(), Status.ST_DISCONNECTED);
     }

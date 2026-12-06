@@ -2,7 +2,6 @@ package org.paternostro.elkromm;
 
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertNotNull;
-import static org.junit.Assert.assertTrue;
 import static org.junit.Assert.fail;
 
 import java.io.IOException;
@@ -46,191 +45,83 @@ public class ElkrommFacadeTest {
     }
     
     @Test
-    public void testFacade() throws UnknownHostException, IOException {
+    public void testFacade() throws Exception {
         try {
             facade.ping();
             fail("Should not ping, as it isn't connected");
         } catch (IllegalStateException e) {
             // Wrong status (not connected)
-        } catch (ElkrommException e) {
-            // TODO Auto-generated catch block
-            e.printStackTrace();
-            fail("Facade ping error");
         }
 
-        try {
-            facade.connect();
-        } catch (Exception e) {
-            // TODO Auto-generated catch block
-            e.printStackTrace();
-            fail("Facade connect error");
-        }
+        facade.connect();
 
         try {
             facade.ping();
             fail("Should not ping, as it isn't logged in");
         } catch (IllegalStateException e) {
             // Wrong status (not logged in)
-        } catch (ElkrommException e) {
-            // TODO Auto-generated catch block
-            e.printStackTrace();
-            fail("Facade ping error");
         }
 
-        try {
-            facade.login(Config.getInstance().getPlantCode(), Config.getInstance().getTechnicalCode());
-        } catch (Exception e) {
-            // TODO Auto-generated catch block
-            e.printStackTrace();
-            fail("Facade login error");
-        }
+        facade.login(Config.getInstance().getPlantCode(), Config.getInstance().getTechnicalCode());
 
-        try {
-            facade.logout();
-        } catch (Exception e) {
-            // TODO Auto-generated catch block
-            e.printStackTrace();
-            fail("Facade logout error");
-        }
+        facade.logout();
 
-        try {
-            facade.disconnect();
-        } catch (Exception e) {
-            // TODO Auto-generated catch block
-            e.printStackTrace();
-            fail("Facade disconnect error");
-        }
+        facade.disconnect();
     }
 
     @Test
-    public void testStatus() throws UnknownHostException, IOException {
+    public void testStatus() throws Exception {
         try {
             facade.getSystemStatus();
             fail("Should not retrieve system status, as it isn't connected");
         } catch (IllegalStateException e) {
             // Wrong status (not connected)
-        } catch (ElkrommException e) {
-            // TODO Auto-generated catch block
-            e.printStackTrace();
-            fail("Facade system status error");
         }
 
-        try {
-            facade.connect();
-        } catch (Exception e) {
-            // TODO Auto-generated catch block
-            e.printStackTrace();
-            fail("Facade connect error");
-        }
+        facade.connect();
 
         try {
             facade.getSystemStatus();
             fail("Should not retrieve system status, as it isn't logged in");
         } catch (IllegalStateException e) {
             // Wrong status (not logged in)
-        } catch (ElkrommException e) {
-            // TODO Auto-generated catch block
-            e.printStackTrace();
-            fail("Facade system status error");
         }
 
-        try {
-            facade.login(Config.getInstance().getPlantCode(), Config.getInstance().getTechnicalCode());
-        } catch (Exception e) {
-            // TODO Auto-generated catch block
-            e.printStackTrace();
-            fail("Facade login error");
-        }
+        facade.login(Config.getInstance().getPlantCode(), Config.getInstance().getTechnicalCode());
 
-        try {
-            facade.getSystemStatus();
-        } catch (Exception e) {
-            // TODO Auto-generated catch block
-            e.printStackTrace();
-            fail("Facade system status error");
-        }
+        facade.getSystemStatus();
 
-        try {
-            facade.logout();
-        } catch (Exception e) {
-            // TODO Auto-generated catch block
-            e.printStackTrace();
-            fail("Facade logout error");
-        }
+        facade.logout();
 
         try {
             facade.getSystemStatus();
             fail("Should not retrieve system status, as it isn't logged in");
         } catch (IllegalStateException e) {
             // Wrong status (not logged in)
-        } catch (ElkrommException e) {
-            // TODO Auto-generated catch block
-            e.printStackTrace();
-            fail("Facade system status error");
         }
 
-        try {
-            facade.disconnect();
-        } catch (Exception e) {
-            // TODO Auto-generated catch block
-            e.printStackTrace();
-            fail("Facade disconnect error");
-        }
+        facade.disconnect();
 
         try {
             facade.getSystemStatus();
             fail("Should not retrieve system status, as it isn't connected");
         } catch (IllegalStateException e) {
             // Wrong status (not connected)
-        } catch (ElkrommException e) {
-            // TODO Auto-generated catch block
-            e.printStackTrace();
-            fail("Facade system status error");
         }
     }
 
     @Test
-    public void testPing() throws UnknownHostException, IOException
+    public void testPing() throws Exception
     {
-        try {
-            facade.connect();
-        } catch (Exception e) {
-            // TODO Auto-generated catch block
-            e.printStackTrace();
-            fail("Facade connect error");
-        }
+        facade.connect();
 
-        try {
-            facade.login(Config.getInstance().getPlantCode(), Config.getInstance().getTechnicalCode());
-        } catch (Exception e) {
-            // TODO Auto-generated catch block
-            e.printStackTrace();
-            fail("Facade login error");
-        }
+        facade.login(Config.getInstance().getPlantCode(), Config.getInstance().getTechnicalCode());
 
-        try {
-            facade.ping();
-        } catch (Exception e) {
-            // TODO Auto-generated catch block
-            e.printStackTrace();
-            fail("Facade ping error");
-        }
+        facade.ping();
 
-        try {
-            facade.logout();
-        } catch (Exception e) {
-            // TODO Auto-generated catch block
-            e.printStackTrace();
-            fail("Facade logout error");
-        }
+        facade.logout();
 
-        try {
-            facade.disconnect();
-        } catch (Exception e) {
-            // TODO Auto-generated catch block
-            e.printStackTrace();
-            fail("Facade disconnect error");
-        }
+        facade.disconnect();
     }
 
     @After
