@@ -16,7 +16,7 @@ following the [Keep a Changelog](https://keepachangelog.com/) convention (Added 
 > talking to it efficient.
 > Even before (summer 2016) the project spawn as a Go PoC.
 
-## [0.6] — Unreleased
+## [0.6] — 2026-12-06
 
 ### Added
 - `ElkrommFacade` is now `AutoCloseable`: `close()` logs out and disconnects, so the facade can be used in a
@@ -36,16 +36,31 @@ following the [Keep a Changelog](https://keepachangelog.com/) convention (Added 
   programmer, phone parameters, PSTN/GSM, phone numbers, SMS, C200B) can now be read from the properties file,
   see the README for the list of keys; the `Config` implementation can be replaced (`InjectableConfig`, used by
   the tests) and its properties reloaded during tests
+- Timeouts and keep alive in `ElkrommFacade`: `setReadTimeout()`, `getReadTimeout()`, `setKeepAlive()` and
+  `getKeepAlive()`, and a connect timeout given to the new `ElkrommFactory.getElkrommFacade(…, connectionTimeout)`.
+  Zero (`Endpoint.INFINITE_TIMEOUT`) is the default and means no timeout. When a read times out the connection is
+  invalidated (`Status.ST_TIMED_OUT`): the next calls throw `IllegalStateException` and `close()` skips the logout
+  and just closes the endpoint, instead of waiting for the panel again
+- `ParametersEnablings.HelpKeypad`, the keypad that handles the help request (`PEHK_KEYPAD_1`…`PEHK_KEYPAD_8`)
 - GitHub Actions workflows: CI (build and test on every push) and deployment to Maven Central
 - Release archive built by Maven (jar, dependencies in `lib/`, `CHANGELOG.md`)
 
 ### Changed
 - `ElkrommFacade` now throws `IllegalStateException` in the event of methods invoked in the wrong order (i.e.: send
-  a packet when the facade is not connected, ...) and `ElkromException` on protocol errors (no `SYN`/`ACK` received),
+  a packet when the facade is not connected, ...) and `ElkrommException` on protocol errors (no `SYN`/`ACK` received),
   both instead of `AssertionError`
 - **Breaking:** the packet classes now validate their parameters with `IllegalArgumentException` instead of `assert`,
   so malformed packets are refused also when assertions are disabled; `ElkrommPacket.packetFactoryAllocate()` reports
   the cause of the refusal in the `ElkrommException`
+- **Breaking:** `ElkrommFacade.init(InetAddress, int, int)` is now `init(InetAddress, int, int, int)`, the last
+  parameter being the connect timeout in milliseconds (`ElkrommFactory.getElkrommFacade()` without it keeps working,
+  with no timeout)
+- **Breaking:** the help of `ParametersEnablings` is now an enumeration, `ParametersEnablings.Help` (`PEH_DISABLE`,
+  `PEH_ENABLE`), plus the new `HelpKeypad`, instead of a raw `byte`: the constructor, `getHelp()` and `setHelp()` use
+  them, `getHelpKeypad()` and `setHelpKeypad()` are new, and `Help.is()` and `Help.isValid()` were removed
+- **Breaking (emulator):** the property `parametersEnablings.help` now takes `DISABLE` or `ENABLE` (default
+  `DISABLE`), instead of a number, and `parametersEnablings.helpKeypad` (`KEYPAD_1`…`KEYPAD_8`, default `KEYPAD_1`)
+  is new; the emulator accepts the help only if the selected keypad has audio enabled
 - **Breaking:** `Credential.Enabling` is now handled as a bitmask (`ENABLED` = `0x01`, `ALWAYS_ENABLED` = `0x02`,
   both = `0x03`): the constructors of `Credential`, `User` and `Key` and `setEnabling()` take a `byte` instead of
   an `Enabling`, and `Enabling.UNKNOWN` was removed
@@ -78,7 +93,7 @@ following the [Keep a Changelog](https://keepachangelog.com/) convention (Added 
   expansion board; defaults aligned to a physical panel (e.g. inputs are `NOT_USED` by default); partitions'
   defaults simplified
 - `ElkrommFactory` allocation strengthened
-- Requires `mock-ipc` 0.3
+- Requires `mock-ipc` 0.4
 - `pom.xml`: dependency versions are properties, `slf4j-simple` is now test-scoped (no longer packaged), the
   build refuses `-SNAPSHOT` dependencies on releases
 
@@ -86,13 +101,19 @@ following the [Keep a Changelog](https://keepachangelog.com/) convention (Added 
 - Unit tests no longer hardcode the plant code and the technician PIN (fixes #9)
 - Emulator: guard added when including/excluding an input, logs accessing the wrong inputs, number of expansions
 - `ElkrommFacadeImpl`: wrong exception message
+- `Expansions` and `PeripheralUnitsAddresses` packets had the wrong `Direction`: the replies were escaped as if they
+  were sent by the client (an extra escape before every SOH)
+- Tests report the original exception with its stack trace on failure, instead of an `assertTrue(false)` hiding it
 - Emulator `Config` not reset between tests, which made some tests depend on the execution order
 - README: `mock-ipc` requirement and Javadoc path; typos found in code review
 
 ### Documentation
 - Javadoc completed for the emulator (`Config`, `Model`) and for the new API
 - README: full list of the emulator properties; usage with try-with-resources
-- `PROTOCOL.md` and `PROTOCOL-ITA.md`: `SET_EXPANSIONS`/`SET_KEYPADS`, enabling bitmask, C200B opaque block
+- `PROTOCOL.md` and `PROTOCOL-ITA.md`: `SET_EXPANSIONS`/`SET_KEYPADS`, enabling bitmask, C200B opaque block,
+  escaping rules (DC1, ETX and SOH)
+- Javadoc of `ElkrommPacket`: escaping rules and how a packet class chooses its `Direction`
+- `HOWTO.md`: how to add a command, how to add an emulator property, how to release a version
 
 ## [0.5] — 2026-09-22
 
@@ -287,3 +308,10 @@ following the [Keep a Changelog](https://keepachangelog.com/) convention (Added 
 - Constants moved from `ElkrommFacadeImpl` to `ElkrommFacade`
 - Initialization separated from the constructor in `ElkrommFacadeImpl`, with the
   corresponding getter renamed for clarity
+
+[0.6]: https://github.com/upaternostro/elkromm/compare/v0.5...v0.6
+[0.5]: https://github.com/upaternostro/elkromm/compare/v0.4...v0.5
+[0.4]: https://github.com/upaternostro/elkromm/compare/v0.3...v0.4
+[0.3]: https://github.com/upaternostro/elkromm/compare/v0.2...v0.3
+[0.2]: https://github.com/upaternostro/elkromm/compare/v0.1...v0.2
+[0.1]: https://github.com/upaternostro/elkromm/compare/bb7468c...v0.1
