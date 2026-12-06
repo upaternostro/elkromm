@@ -188,7 +188,8 @@ not present falls back to its default value below.
 | `org.paternostro.elkromm.emulator.parametersEnablings.alarmCount` | `NO_COUNT` | Alarm count (general parameters and enablings of the panel). Values: `NO_COUNT`, `TWO`, `FOUR`, `SIX`, `EIGHT` |
 | `org.paternostro.elkromm.emulator.parametersEnablings.powerLack` | `1_HOUR` | Power lack (general parameters and enablings of the panel). Values: `1_HOUR`, `2_HOUR`, `4_HOUR` |
 | `org.paternostro.elkromm.emulator.parametersEnablings.play` | `0` | Play (general parameters and enablings of the panel) |
-| `org.paternostro.elkromm.emulator.parametersEnablings.help` | `0` | Help (general parameters and enablings of the panel) |
+| `org.paternostro.elkromm.emulator.parametersEnablings.help` | `DISABLE` | Help (general parameters and enablings of the panel). Values: `DISABLE`, `ENABLE` |
+| `org.paternostro.elkromm.emulator.parametersEnablings.helpKeypad` | `KEYPAD_1` | Keypad that handles the help (general parameters and enablings of the panel); it must have audio enabled for the help to be accepted. Values: `KEYPAD_1`, `KEYPAD_2`, `KEYPAD_3`, `KEYPAD_4`, `KEYPAD_5`, `KEYPAD_6`, `KEYPAD_7`, `KEYPAD_8` |
 | `org.paternostro.elkromm.emulator.parametersEnablings.lan` | `DISABLE` | Lan (general parameters and enablings of the panel). Values: `DISABLE`, `ENABLE` |
 | `org.paternostro.elkromm.emulator.parametersEnablings.timeProgrammer` | `DISABLE` | Time programmer (general parameters and enablings of the panel). Values: `DISABLE`, `ENABLE` |
 | `org.paternostro.elkromm.emulator.parametersEnablings.notice` | `NO_NOTICE` | Notice (general parameters and enablings of the panel). Values: `NO_NOTICE`, `5_MINS`, `10_MINS`, `15_MINS`, `20_MINS` |
