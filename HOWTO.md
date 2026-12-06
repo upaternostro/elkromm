@@ -60,19 +60,21 @@ everything a change touches is to look at the commit that added it).
 
 1.  Make sure that `CHANGELOG.md` has the section of the version and that the unit tests,
     the integration tests (`mvn verify`, with the panel reachable) and the Javadoc are clean
-1.  Check that the dependencies are releases: the build refuses `-SNAPSHOT`
-    dependencies when deploying (in particular `mock-ipc`)
-1.  Set the final version in `pom.xml` (drop the `-SNAPSHOT`) and **commit it**: the tag must point
-    to a commit that holds the final version
-1.  Add the compare/tag links at the bottom of `CHANGELOG.md` (only now, not before) and commit it too
 1.  Make sure that nothing is left out of the commits: `git status` must be empty. To be sure that
     the local build is the one the workflow will see, stash everything (`git stash -u`, which also
     takes the untracked files), run `mvn clean install` (without the local panel configuration, which is stashed too,
     the integration tests do not run: that is why they are the first step of this list, run on the
-    working copy as it is), push if all is green and only then `git stash pop`.
-    A version published on Maven Central cannot be taken back, so a surprise found by the workflow
-    costs a version number
-1.  Tag that commit `vX.Y.Z` and push the commits *and* the tag: the `Release` workflow builds, signs, uploads to Maven Central and
+    working copy as it is), push if all is green.
+1.  Check that the dependencies are releases: the build refuses `-SNAPSHOT`
+    dependencies when deploying (in particular `mock-ipc`)
+1.  Set the final version in `pom.xml` (drop the `-SNAPSHOT`)
+1.  Add the compare/tag links at the bottom of `CHANGELOG.md` (only now, not before)
+1.  Commit both `pom.xml` and `CHANGELOG.md` in a single commit ("Release X.Y.Z"), tag that commit `vX.Y.Z` and push
+    the commits *and* the tag: the `Release` workflow builds, signs, uploads to Maven Central and
     creates the GitHub release with the jars. Launched by hand it does a dry run (build and
-    signature, nothing uploaded), which is useful to check the secrets
+    signature, nothing uploaded), which is useful to check the secrets.
+    A version published on Maven Central cannot be taken back, so a surprise found by the workflow
+    costs a version number.
+1.  Run `mvn clean install` to place a copy of the release artifact in your local repo.
 1.  Set the next `-SNAPSHOT` version in `pom.xml` and commit it
+1.  Recover the stash running `git stash pop`
