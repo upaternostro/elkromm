@@ -22,7 +22,9 @@ import org.paternostro.elkromm.dto.DayClassCommands;
 import org.paternostro.elkromm.dto.EnableDisableUser;
 import org.paternostro.elkromm.dto.ExcludeIncludeInput;
 import org.paternostro.elkromm.dto.Key;
+import org.paternostro.elkromm.dto.Keypad;
 import org.paternostro.elkromm.dto.Login;
+import org.paternostro.elkromm.dto.ParametersEnablings;
 import org.paternostro.elkromm.dto.PartitionArming;
 import org.paternostro.elkromm.dto.Reader;
 import org.paternostro.elkromm.dto.SingleCredential;
@@ -166,8 +168,26 @@ public class ClientConnection extends Thread {
                     this.model.computeChecksum();
                     break;
                 case SET_PARAMETERS_ENABLINGS:
-                    this.model.setParametersEnablings(ElkrommFactory.getFactory().getParametersEnablingsSerializer().deserialize(totalPayload));
-                    this.model.computeChecksum();
+                    ParametersEnablings pe = ElkrommFactory.getFactory().getParametersEnablingsSerializer().deserialize(totalPayload);
+                    boolean             settable = false;
+
+                    if (pe.getHelp() == ParametersEnablings.Help.PEH_ENABLE) {
+                        Keypad[] keypads = this.model.getKeypads();
+
+                        if (pe.getHelpKeypad().getValue() < keypads.length) {
+                            if (keypads[pe.getHelpKeypad().getValue()].getAudioFeatures() == (byte)(Keypad.AudioFeatures.KA_CAPABLE.getValue() | Keypad.AudioFeatures.KA_ENABLED.getValue())) {
+                                settable = true;
+                            }
+                        }
+                    } else {
+                        settable = true;
+                    }
+
+                    if (settable) {
+                        this.model.setParametersEnablings(pe);
+                        this.model.computeChecksum();
+                    }
+
                     break;
                 case SET_PHONE_PARAMETERS:
                     this.model.setPhoneParameters(ElkrommFactory.getFactory().getPhoneParametersSerializer().deserialize(totalPayload));

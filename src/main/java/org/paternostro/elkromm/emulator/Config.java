@@ -453,7 +453,11 @@ public class Config {
     /** Property key: help (general parameters and enablings of the panel), see {@link ParametersEnablings.Help}. */
     public static final String K_PARAMETERS_ENABLINGS_HELP  = "org.paternostro.elkromm.emulator.parametersEnablings.help";
     /** Default value of {@link #K_PARAMETERS_ENABLINGS_HELP}. */
-    public static final String D_PARAMETERS_ENABLINGS_HELP  = "0";
+    public static final String D_PARAMETERS_ENABLINGS_HELP  = "DISABLE";
+    /** Property key: help keypad (general parameters and enablings of the panel), see {@link ParametersEnablings.HelpKeypad}. */
+    public static final String K_PARAMETERS_ENABLINGS_HELP_KEYPAD  = "org.paternostro.elkromm.emulator.parametersEnablings.helpKeypad";
+    /** Default value of {@link #K_PARAMETERS_ENABLINGS_HELP_KEYPAD}. */
+    public static final String D_PARAMETERS_ENABLINGS_HELP_KEYPAD  = "KEYPAD_1";
     /** Property key: LAN (general parameters and enablings of the panel), see {@link ParametersEnablings.Enabling}. */
     public static final String K_PARAMETERS_ENABLINGS_LAN   = "org.paternostro.elkromm.emulator.parametersEnablings.lan";
     /** Default value of {@link #K_PARAMETERS_ENABLINGS_LAN}. */
@@ -1460,10 +1464,19 @@ public class Config {
 
     /**
      * Returns the parameters enablings help from the property {@link #K_PARAMETERS_ENABLINGS_HELP}, or {@link #D_PARAMETERS_ENABLINGS_HELP} when the property is not set.
-     * @return the raw byte value
+     * @return the configured {@link ParametersEnablings.Help} value
      */
-    public byte getParametersEnablingsHelp() {
-        return (byte)getIntProperty(K_PARAMETERS_ENABLINGS_HELP, D_PARAMETERS_ENABLINGS_HELP, "help");
+    public ParametersEnablings.Help getParametersEnablingsHelp() {
+        return ParametersEnablings.Help.valueOf("PEH_" + properties.getProperty(K_PARAMETERS_ENABLINGS_HELP, D_PARAMETERS_ENABLINGS_HELP));
+    }
+
+    /**
+     * Returns the parameters enablings help keypad from the property {@link #K_PARAMETERS_ENABLINGS_HELP_KEYPAD}, or {@link #D_PARAMETERS_ENABLINGS_HELP_KEYPAD} when the property is not set.
+     * @return the configured {@link ParametersEnablings.HelpKeypad} value
+     * @since 0.6
+     */
+    public ParametersEnablings.HelpKeypad getParametersEnablingsHelpKeypad() {
+        return ParametersEnablings.HelpKeypad.valueOf("PEHK_" + properties.getProperty(K_PARAMETERS_ENABLINGS_HELP_KEYPAD, D_PARAMETERS_ENABLINGS_HELP_KEYPAD));
     }
 
     /**

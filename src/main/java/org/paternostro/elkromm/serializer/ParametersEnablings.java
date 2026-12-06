@@ -3,6 +3,8 @@ package org.paternostro.elkromm.serializer;
 import org.paternostro.elkromm.ElkrommUtils;
 import org.paternostro.elkromm.dto.ParametersEnablings.AlarmCount;
 import org.paternostro.elkromm.dto.ParametersEnablings.Enabling;
+import org.paternostro.elkromm.dto.ParametersEnablings.Help;
+import org.paternostro.elkromm.dto.ParametersEnablings.HelpKeypad;
 import org.paternostro.elkromm.dto.ParametersEnablings.Month;
 import org.paternostro.elkromm.dto.ParametersEnablings.Notice;
 import org.paternostro.elkromm.dto.ParametersEnablings.PowerLack;
@@ -110,7 +112,7 @@ public class ParametersEnablings implements ElkrommSerializer<org.paternostro.el
         data[DST_ON_MONTH_OFFSET] = obj.getOn().getValue();
         data[LAN_OFFSET] = obj.getLan().getValue();
         data[PLAY_OFFSET] = obj.getPlay();
-        data[HELP_OFFSET] = obj.getHelp();
+        data[HELP_OFFSET] = (byte)(obj.getHelp().getValue() | obj.getHelpKeypad().getValue());
         
         ElkrommUtils.setBlockChecksum(data);
 
@@ -124,6 +126,6 @@ public class ParametersEnablings implements ElkrommSerializer<org.paternostro.el
         if (data.length != PAYLOAD_SIZE) throw new IllegalArgumentException("Wrong data size");
         if (ElkrommUtils.computeBlockChecksum(data) != ElkrommUtils.getBlockChecksum(data)) throw new IllegalArgumentException("Wrong checksum, expected: " + ElkrommUtils.computeBlockChecksum(data) + " found: " + ElkrommUtils.getBlockChecksum(data));
 
-        return new org.paternostro.elkromm.dto.ParametersEnablings(Time.valueOf(data[BURGLAR_TIME_OFFSET]), Time.valueOf(data[EMERGENCY_TIME_OFFSET]), Time.valueOf(data[PRE_ALARM_TIME_OFFSET]), AlarmCount.valueOf(data[ALARM_COUNT_OFFSET]), PowerLack.valueOf(data[POWER_LACK_OFFSET]), data[PLAY_OFFSET], data[HELP_OFFSET], Enabling.valueOf(data[LAN_OFFSET]), Enabling.valueOf(data[TIME_PROGRAMMER_OFFSET]), Notice.valueOf(data[NOTICE_OFFSET]), data[DST_OFFSET], Month.valueOf(data[DST_ON_MONTH_OFFSET]), Month.valueOf(data[DST_OFF_MONTH_OFFSET]));
+        return new org.paternostro.elkromm.dto.ParametersEnablings(Time.valueOf(data[BURGLAR_TIME_OFFSET]), Time.valueOf(data[EMERGENCY_TIME_OFFSET]), Time.valueOf(data[PRE_ALARM_TIME_OFFSET]), AlarmCount.valueOf(data[ALARM_COUNT_OFFSET]), PowerLack.valueOf(data[POWER_LACK_OFFSET]), data[PLAY_OFFSET], Help.valueOf((byte)(data[HELP_OFFSET] & Help.PEH_MASK.getValue())), HelpKeypad.valueOf((byte)(data[HELP_OFFSET] & HelpKeypad.PEHK_MASK.getValue())), Enabling.valueOf(data[LAN_OFFSET]), Enabling.valueOf(data[TIME_PROGRAMMER_OFFSET]), Notice.valueOf(data[NOTICE_OFFSET]), data[DST_OFFSET], Month.valueOf(data[DST_ON_MONTH_OFFSET]), Month.valueOf(data[DST_OFF_MONTH_OFFSET]));
     }
 }

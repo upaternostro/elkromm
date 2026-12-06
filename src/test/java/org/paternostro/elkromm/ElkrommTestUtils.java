@@ -5,6 +5,7 @@ import org.paternostro.elkromm.dto.Expansion;
 import org.paternostro.elkromm.dto.Input;
 import org.paternostro.elkromm.dto.Keypad;
 import org.paternostro.elkromm.dto.Output;
+import org.paternostro.elkromm.dto.ParametersEnablings;
 import org.paternostro.elkromm.dto.Reader;
 import org.paternostro.elkromm.dto.TimeProgrammer;
 
@@ -155,5 +156,25 @@ public class ElkrommTestUtils {
         for (int i = 0; i < expected.length; i++) {
             ElkrommTestUtils.assertEquals(expected[i], actual[i]);
         }
+    }
+
+    public static void assertEquals(ParametersEnablings expected, ParametersEnablings actual)
+    {
+        org.junit.Assert.assertNotNull(expected);
+        org.junit.Assert.assertNotNull(actual);
+        org.junit.Assert.assertEquals(expected.getBurglarTime(),    actual.getBurglarTime());
+        org.junit.Assert.assertEquals(expected.getEmergencyTime(),  actual.getEmergencyTime());
+        org.junit.Assert.assertEquals(expected.getPreAlarmTime(),   actual.getPreAlarmTime());
+        org.junit.Assert.assertEquals(expected.getAlarmCount(),     actual.getAlarmCount());
+        org.junit.Assert.assertEquals(expected.getPowerLack(),      actual.getPowerLack());
+        org.junit.Assert.assertEquals(expected.getPlay(),           actual.getPlay());
+        org.junit.Assert.assertEquals(expected.getHelp(),           actual.getHelp());
+        org.junit.Assert.assertEquals(expected.getHelpKeypad(),     actual.getHelpKeypad());
+        org.junit.Assert.assertEquals(expected.getLan(),            actual.getLan());
+        org.junit.Assert.assertEquals(expected.getTimeProgrammer(), actual.getTimeProgrammer());
+        org.junit.Assert.assertEquals(expected.getNotice(),         actual.getNotice());
+        org.junit.Assert.assertEquals(expected.getDST(),            actual.getDST());
+        org.junit.Assert.assertEquals(expected.getOn(),             actual.getOn());
+        org.junit.Assert.assertEquals(expected.getOff(),            actual.getOff());
     }
 }

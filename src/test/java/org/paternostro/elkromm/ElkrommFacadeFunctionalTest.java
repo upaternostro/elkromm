@@ -617,19 +617,24 @@ public class ElkrommFacadeFunctionalTest {
 
         assertNotNull(pe);
 
-        byte                oldHelp = pe.getHelp();
-        byte                newHelp = (byte)(ParametersEnablings.Help.PEH_ENABLE.getValue() | 0x05);
+        ParametersEnablings.Help        oldHelp = pe.getHelp();
+        ParametersEnablings.HelpKeypad  oldHelpKeypad = pe.getHelpKeypad();
+        ParametersEnablings.Help        newHelp = oldHelp == ParametersEnablings.Help.PEH_ENABLE ? ParametersEnablings.Help.PEH_DISABLE : ParametersEnablings.Help.PEH_ENABLE;
 
         pe.setHelp(newHelp);
+        pe.setHelpKeypad(ParametersEnablings.HelpKeypad.PEHK_KEYPAD_1);
         facade.setParametersEnablings(pe);
         pe = facade.getParametersEnablings();
         assertNotNull(pe);
         assertTrue(pe.getHelp() == newHelp);
+        assertTrue(pe.getHelpKeypad() == ParametersEnablings.HelpKeypad.PEHK_KEYPAD_1);
         pe.setHelp(oldHelp);
+        pe.setHelpKeypad(oldHelpKeypad);
         facade.setParametersEnablings(pe);
         pe = facade.getParametersEnablings();
         assertNotNull(pe);
         assertTrue(pe.getHelp() == oldHelp);
+        assertTrue(pe.getHelpKeypad() == oldHelpKeypad);
     }
 
     @Test

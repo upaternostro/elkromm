@@ -214,19 +214,22 @@ public class ParametersEnablings implements Serializable {
     }
 
     /**
-     * Bitmask controlling the keypad help message: enabling flag packed
-     * together with a keypad address nibble.
-     * {@code PEH_NONE} and {@code PEH_ALL} are convenience aliases, not real
-     * single-bit values.
+     * Flag controlling the keypad help message: enabling flag packed
+     * together with a keypad address in the same byte.
+     * <p>
+     * {@code PEH_MASK} is a convenience alias, not real
+     * single-bit value.
      */
-    // bitmask!
     public enum Help {
-        PEH_NONE(0x00),
+        /** Help message disabled. */
+        PEH_DISABLE(0x00),
         /** Help message enabled. */
         PEH_ENABLE(0x80),
-        /** Mask for the low nibble, encoding (keypad address - 1). */
-        PEH_KMASK(0x07),
-        PEH_ALL(0x87);
+        /**
+         * The bitmask containing all bits (just one in this case)
+         * @since 0.6
+         */
+        PEH_MASK(0x80);
 
         private byte value;
 
@@ -263,26 +266,64 @@ public class ParametersEnablings implements Serializable {
 
             return retval;
         }
+    }
 
-        /**
-         * Checks whether a given flag's bit is set in a bitmask.
-         *
-         * @param value the bitmask to test
-         * @param help the single flag bit to look for
-         * @return {@code true} if {@code help}'s bit is set in {@code value}
-         */
-        public static boolean is(byte value, Help help) {
-            return (value & help.getValue()) != 0;
+    /**
+     * Keypad associated with help messages ({@code keypad address - 1}).
+     * <p>
+     * WARNING: selected keypad must have audio capabilities, and those must
+     * be enabled, see {@see Keypad.AudioFeatures}.
+     * <p>
+     * {@code PEHK_MASK} is a convenience alias, not real
+     * single-bit value.
+     *
+     * @since 0.6
+     */
+    public enum HelpKeypad {
+        PEHK_KEYPAD_1(0x00),
+        PEHK_KEYPAD_2(0x01),
+        PEHK_KEYPAD_3(0x02),
+        PEHK_KEYPAD_4(0x03),
+        PEHK_KEYPAD_5(0x04),
+        PEHK_KEYPAD_6(0x05),
+        PEHK_KEYPAD_7(0x06),
+        PEHK_KEYPAD_8(0x07),
+        PEHK_MASK(0x07);
+
+        private byte value;
+
+        HelpKeypad(int value)
+        {
+            this.value = (byte)value;
         }
 
         /**
-         * Checks whether a bitmask contains only valid help bits.
+         * Returns the raw value of the help keypad.
          *
-         * @param bitmask the bitmask to validate
-         * @return {@code true} if no bit outside {@link #PEH_ALL} is set
+         * @return the raw value
          */
-        public static boolean isValid(byte bitmask) {
-            return (bitmask & ((PEH_ALL.getValue() ^ 0xFF) & 0xFF)) == 0;
+        public byte getValue()
+        {
+            return value;
+        }
+
+        /**
+         * Looks up the {@code HelpKeypad} matching a value.
+         *
+         * @param value the value to look up
+         * @return the matching {@code HelpKeypad}, or {@code null} if none matches
+         */
+        public static HelpKeypad valueOf(byte value) {
+            HelpKeypad  retval = null;
+
+            for (HelpKeypad pivot : HelpKeypad.values()) {
+                if (pivot.getValue() == value) {
+                    retval = pivot;
+                    break;
+                }
+            }
+
+            return retval;
         }
     }
 
@@ -510,7 +551,8 @@ public class ParametersEnablings implements Serializable {
     private AlarmCount  alarmCount;
     private PowerLack   powerLack;
     private byte        play;
-    private byte        help;
+    private Help        help;
+    private HelpKeypad  helpKeypad;
     private Enabling    lan;
     private Enabling    timeProgrammer;
     private Notice      notice;
@@ -535,7 +577,7 @@ public class ParametersEnablings implements Serializable {
      * @param on month DST adjustment turns on
      * @param off month DST adjustment turns off
      */
-    public ParametersEnablings(Time burglarTime, Time emergencyTime, Time preAlarmTime, AlarmCount alarmCount, PowerLack powerLack, byte play, byte help, Enabling lan, Enabling timeProgrammer, Notice notice, byte dST, Month on, Month off) {
+    public ParametersEnablings(Time burglarTime, Time emergencyTime, Time preAlarmTime, AlarmCount alarmCount, PowerLack powerLack, byte play, Help help, HelpKeypad helpKeypad, Enabling lan, Enabling timeProgrammer, Notice notice, byte dST, Month on, Month off) {
         setBurglarTime(burglarTime);
         setEmergencyTime(emergencyTime);
         setPreAlarmTime(preAlarmTime);
@@ -543,6 +585,7 @@ public class ParametersEnablings implements Serializable {
         setPowerLack(powerLack);
         setPlay(play);
         setHelp(help);
+        setHelpKeypad(helpKeypad);
         setLan(lan);
         setTimeProgrammer(timeProgrammer);
         setNotice(notice);
@@ -682,7 +725,7 @@ public class ParametersEnablings implements Serializable {
      *
      * @return the {@link Help} bitmask
      */
-    public byte getHelp() {
+    public Help getHelp() {
         return help;
     }
 
@@ -692,10 +735,31 @@ public class ParametersEnablings implements Serializable {
      * @param help a valid {@link Help} bitmask
      * @throws IllegalArgumentException if not a valid bitmask
      */
-    public void setHelp(byte help) {
-        if (!Help.isValid(help)) throw new IllegalArgumentException("Wrong value help");
+    public void setHelp(Help help) {
+        if (help == null) throw new IllegalArgumentException("Missing mandatory help");
         
         this.help = help;
+    }
+
+    /**
+     * Returns the keypad selected to play help messages.
+     *
+     * @return the {@link Help} bitmask
+     */
+    public HelpKeypad getHelpKeypad() {
+        return helpKeypad;
+    }
+
+    /**
+     * Sets the keypad help message bitmask.
+     *
+     * @param helpKeypad the keypad to set, not {@code null}
+     * @throws IllegalArgumentException if {@code helpKeypad} is {@code null}
+     */
+    public void setHelpKeypad(HelpKeypad helpKeypad) {
+        if (helpKeypad == null) throw new IllegalArgumentException("Missing mandatory helpKeypad");
+
+        this.helpKeypad = helpKeypad;
     }
 
     /**

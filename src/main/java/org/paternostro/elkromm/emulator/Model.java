@@ -141,7 +141,7 @@ public class Model {
         // Init ParametersEnablings
         this.parametersEnablings = new ParametersEnablings(config.getParametersEnablingsBurglarTime(), config.getParametersEnablingsEmergencyTime(), config.getParametersEnablingsPreAlarmTime(), 
                                                             config.getParametersEnablingsAlarmCount(), config.getParametersEnablingsPowerLack(), config.getParametersEnablingsPlay(), 
-                                                            (byte)(config.getParametersEnablingsHelp() | 0x01), config.getParametersEnablingsLAN(), config.getParametersEnablingsTimeProgrammer(), 
+                                                            config.getParametersEnablingsHelp(), config.getParametersEnablingsHelpKeypad(), config.getParametersEnablingsLAN(), config.getParametersEnablingsTimeProgrammer(), 
                                                             config.getParametersEnablingsNotice(), config.getParametersEnablingsDST(), config.getParametersEnablingsDSTOn(), 
                                                             config.getParametersEnablingsDSTOff());
 
